@@ -36,7 +36,7 @@
   - 表單欄位說明改為不佔行距的 `?` 懸停／點擊氣泡。
   - `Associated Stations` 鎖定桌機欄寬與單行 RX／TX 速率，每 5 秒輪詢更新零位移。
   - 全面採用內建離線版 **Font Awesome 6 Free** 向量圖示，不修改 OpenWrt 原廠圖示檔案。
-  - **內建全站多語系翻譯（台灣繁體中文 `zh-tw` ＋ 日文 `ja`）**：涵蓋全站 LuCI 頁面與 IAm Blue 自訂模組，繁體中文全面採道地台灣用語（不含簡體中文）。
+  - **內建全站多語系翻譯**：涵蓋全站 LuCI 頁面與 IAm Blue 自訂模組（繁體中文、日文、English）。
   - **現代化互動圖表（`iamblue-charts.js`）**：不修改 OpenWrt 核心檔案即可將「即時圖表」與「頻道分析」升級為高解析平滑漸層曲線、圓弧頻譜穹頂、建議空閒頻道摘要與雙向懸停互動。
 - **給 AI Agent 維護與客製**：請參閱 [AI Agent 實作與維護指南（`docs/AGENT-GUIDE.md`）](docs/AGENT-GUIDE.md)，內含 DOM 限制、設計規範、部署與驗證清單，讓 AI Agent 可直接接手擴充或移植。
 
@@ -87,7 +87,7 @@ rm -f /tmp/luci-indexcache* /tmp/luci-modulecache/*
   - フォーム項目横のインライン `?` ヘルプチップで説明文をすっきり収納。
   - `Associated Stations` のデスクトップ列幅と 1 行表示を固定し、5 秒ごとの更新でもレイアウト崩れなし。
   - オフライン動作する **Font Awesome 6 Free** ベクターアイコンを標準アイコン未変更のまま適用。
-  - **全ページ対応の多言語パック（台湾繁体字中国語 `zh-tw`・日本語 `ja`）**：LuCI 標準画面および IAm Blue 独自モジュールを網羅した翻訳を同梱（簡体字中国語は含みません）。
+  - **全ページ対応の多言語翻訳**：LuCI 標準画面および IAm Blue 独自モジュールを網羅した翻訳を同梱（繁體中文・日本語・English）。
   - **モダンなインタラクティブグラフ（`iamblue-charts.js`）**：OpenWrt コアを変更せず「リアルタイムグラフ」と「チャネル分析」を滑らかなグラデーション曲線・スペクトラムドーム・推奨チャンネル表示・ホバー連動へアップグレード。
 - **AI エージェント向けガイド**：テーマの保守・カスタマイズ・検証手順をまとめた [AI Agent Guide（`docs/AGENT-GUIDE.md`）](docs/AGENT-GUIDE.md) を参照してください。
 
@@ -138,7 +138,7 @@ A crisp, bright, high-legibility OpenWrt LuCI theme designed for everyday router
   - **Inline Help Tips (`?`)**: Compact hover/click popovers beside field labels keep forms scannable and aligned.
   - **Jitter-Free Associated Stations**: Fixed desktop column widths and single-line RX/TX rates prevent table shifting across 5-second refreshes.
   - **Offline Font Awesome 6 Free Vector Icons**: Unified Font Awesome 6 Free Solid SVGs for interfaces, signal indicators, and UI controls, bundled locally for 100% offline use without touching stock OpenWrt icons.
-  - **Built-in Full-Site Localization (`zh-tw` Taiwan Traditional Chinese & `ja` Japanese)**: Covers all core LuCI pages and IAm Blue widgets with idiomatic Taiwan Traditional Chinese terminology (no Simplified Chinese) and Japanese.
+  - **Built-in Full-Site Localization**: Covers all core LuCI pages and IAm Blue widgets (Traditional Chinese, Japanese, and English).
   - **Modern Interactive Charts (`iamblue-charts.js`)**: Non-destructively upgrades **Realtime Graphs** and **Channel Analysis** with high-DPI smooth gradient curves, raised-bell Wi-Fi spectrum domes, recommended quiet channel hints, and two-way hover tooltips.
 - **For AI Agents**: See the complete [AI Agent Implementation & Maintenance Guide (`docs/AGENT-GUIDE.md`)](docs/AGENT-GUIDE.md) covering LuCI ucode/DOM invariants, design rules, deployment, automated headless browser verification, and the release workflow.
 

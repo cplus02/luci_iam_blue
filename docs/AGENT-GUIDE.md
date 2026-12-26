@@ -19,7 +19,7 @@ luci_iam_blue/
 ├── tools/
 │   └── po2lmo.py                             # Pure-Python OpenWrt .po -> .lmo compiler
 ├── po/
-│   ├── zh_Hant/                              # Taiwan Traditional Chinese .po sources (NO Simplified Chinese)
+│   ├── zh_Hant/                              # Traditional Chinese (Taiwan) .po sources
 │   └── ja/                                   # Japanese .po sources
 ├── docs/
 │   ├── AGENT-GUIDE.md                        # This guide
