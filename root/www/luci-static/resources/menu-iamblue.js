@@ -8,6 +8,10 @@ return baseclass.extend({
 			this.render(tree);
 			this.bindInteractions();
 		});
+		const page = document.body.getAttribute('data-page') || '';
+		if (page.startsWith('admin-status-realtime') || page === 'admin-status-channel_analysis') {
+			L.require('iamblue-charts');
+		}
 	},
 
 	render(tree) {
@@ -47,6 +51,7 @@ return baseclass.extend({
 			this.enhanceDescriptions();
 			this.enhanceWirelessTree();
 			this.enhanceRowActions();
+			this.padTableHeaders();
 			this.enhanceSyslog();
 			const view = document.querySelector('#view');
 			if (!view) return;
@@ -378,6 +383,25 @@ return baseclass.extend({
 			wrap.appendChild(trigger);
 			wrap.appendChild(menu);
 			container.appendChild(wrap);
+		});
+	},
+
+	padTableHeaders() {
+		document.querySelectorAll('.table').forEach((table) => {
+			const headerRow = table.querySelector(':scope > .tr.table-titles, :scope > .tr.cbi-section-table-titles, :scope > thead > .tr, :scope > tbody > .tr.table-titles, :scope > tbody > .tr.cbi-section-table-titles');
+			if (!headerRow) return;
+			const dataRows = Array.from(table.querySelectorAll(':scope > .tr:not(.table-titles):not(.cbi-section-table-titles):not(.cbi-section-table-descr):not(.placeholder), :scope > tbody > .tr:not(.table-titles):not(.cbi-section-table-titles):not(.cbi-section-table-descr):not(.placeholder)'));
+			if (!dataRows.length) return;
+			const maxCols = Math.max(...dataRows.map((r) => r.children.length));
+			const curCols = headerRow.children.length;
+			if (curCols > 0 && curCols < maxCols) {
+				const tag = headerRow.firstElementChild.tagName === 'TH' ? 'th' : 'div';
+				for (let i = curCols; i < maxCols; i++) {
+					const th = document.createElement(tag);
+					th.className = 'th cbi-section-actions';
+					headerRow.appendChild(th);
+				}
+			}
 		});
 	},
 

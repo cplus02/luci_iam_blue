@@ -20,6 +20,7 @@ uci commit luci
 rm -rf /usr/share/ucode/luci/template/themes/iamblue \
        /www/luci-static/iamblue \
        /www/luci-static/resources/menu-iamblue.js \
+       /www/luci-static/resources/iamblue-charts.js \
        /www/luci-static/resources/view/status/include/05_iamblue_overview.js \
        /www/luci-static/resources/view/status/include/15_iamblue_hardware.js \
        /usr/share/rpcd/acl.d/luci-theme-iamblue.json \

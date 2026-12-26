@@ -22,6 +22,7 @@ chmod 644 /usr/share/ucode/luci/template/themes/iamblue/*.ut
 chmod 644 /www/luci-static/iamblue/*.css /www/luci-static/iamblue/*.svg
 chmod 644 /www/luci-static/iamblue/icons/*.svg 2>/dev/null || true
 chmod 644 /www/luci-static/resources/menu-iamblue.js
+chmod 644 /www/luci-static/resources/iamblue-charts.js
 chmod 644 /www/luci-static/resources/view/status/include/05_iamblue_overview.js
 chmod 644 /www/luci-static/resources/view/status/include/15_iamblue_hardware.js
 chmod 644 /usr/share/rpcd/acl.d/luci-theme-iamblue.json

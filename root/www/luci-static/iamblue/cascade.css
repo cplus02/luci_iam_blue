@@ -1434,6 +1434,11 @@ textarea[disabled],
 	border-top: 0;
 }
 
+.table .tr.table-titles,
+.table .tr.cbi-section-table-titles {
+	background: var(--tr-bg-light);
+}
+
 .table .th,
 .tr.table-titles .th,
 .tr.cbi-section-table-titles .th {
@@ -1891,12 +1896,102 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	max-width: 100%;
 }
 
-.cbi-value-field > div:first-child:not(.cbi-value-description):not(.cbi-section):not(.cbi-dynlist):not(.cbi-dropdown):not(.cbi-select) {
+.cbi-value-field > div:first-child:not(.cbi-value-description):not(.cbi-section):not(.cbi-section-node):not(.cbi-dynlist):not(.cbi-dropdown):not(.cbi-select) {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.45rem;
 	min-height: 32px;
+}
+
+/* Repository Public Keys (#key-input dropzone & readonly PEM keys) */
+.cbi-value:has(#key-input) {
+	display: block;
+	padding: 0;
+	border: 0;
+}
+
+.cbi-value:has(#key-input) > label.cbi-value-title {
+	display: none;
+}
+
+.cbi-value:has(#key-input) > .cbi-value-field {
+	display: block;
+	width: 100%;
+}
+
+.cbi-section-node:has(#key-input) {
+	display: flex;
+	flex-direction: column;
+	align-items: stretch;
+	gap: 0.75rem;
+	width: 100%;
+}
+
+.cbi-section-node:has(#key-input) > .cbi-section-descr {
+	margin: 0;
+}
+
+.cbi-section-node:has(#key-input) > div[style*="height"] {
+	display: none;
+}
+
+#key-input {
+	display: block;
+	width: 100% !important;
+	max-width: 100% !important;
+	min-height: 128px;
+	padding: 0.75rem 0.9rem;
+	border: 1.5px dashed var(--btn-primary-border);
+	border-radius: 8px;
+	background: #fafcff;
+	font-family: var(--font-mono);
+	font-size: 0.82rem;
+	line-height: 1.5;
+	resize: vertical;
+	transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+#key-input:hover {
+	border-color: var(--color-primary);
+	background: #f4f9ff;
+}
+
+#key-input:focus {
+	border-style: solid;
+	border-color: var(--color-primary) !important;
+	background: #ffffff;
+}
+
+.cbi-section-node:has(#key-input) > .right {
+	display: flex;
+	justify-content: flex-end;
+	width: 100%;
+	margin: 0;
+}
+
+.cbi-section-node:has(#key-input) > .right > .cbi-button {
+	background: var(--btn-primary-bg);
+	border-color: var(--btn-primary-border);
+	color: var(--btn-primary-color);
+	font-weight: 600;
+	padding: 0.36rem 0.95rem;
+}
+
+.cbi-section-node:has(#key-input) > .right > .cbi-button:hover {
+	background: var(--btn-primary-hover-bg);
+	border-color: var(--btn-primary-hover-border);
+}
+
+.table .td > div[data-widget] {
+	width: 100%;
+}
+
+.table textarea[readonly] {
+	width: 100%;
+	max-width: 100%;
+	background: #fafbfc;
+	resize: none;
 }
 
 .cbi-value-field > .btn,
@@ -3125,6 +3220,181 @@ body.modal-overlay-active #modal_overlay {
 #view div[style] > svg {
 	background-color: #ffffff !important;
 	border-radius: 6px;
+}
+
+/* =========================================================================
+ * IAm Blue Modern Interactive Charts (Realtime Graphs & Channel Analysis)
+ * ========================================================================= */
+.ib-chart-host {
+	position: relative;
+	width: 100%;
+	height: 300px;
+	background: #ffffff;
+	border: 1px solid var(--tr-border-light);
+	border-radius: 8px;
+	overflow: hidden;
+	box-shadow: var(--tr-shadow-sm);
+}
+
+.ib-chart-host.ib-chan-host {
+	height: 340px;
+}
+
+.ib-stock-svg {
+	position: absolute !important;
+	inset: 0;
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+
+.ib-chart-canvas {
+	position: relative;
+	z-index: 1;
+	display: block;
+	width: 100%;
+	height: 100%;
+	cursor: crosshair;
+}
+
+.ib-chart-tooltip {
+	position: absolute;
+	z-index: 12;
+	min-width: 156px;
+	max-width: 280px;
+	padding: 0.45rem 0.65rem;
+	background: rgba(255, 255, 255, 0.96);
+	border: 1px solid var(--tr-border);
+	border-radius: 8px;
+	box-shadow: var(--tr-shadow-md);
+	pointer-events: none;
+	opacity: 0;
+	transition: opacity 0.1s ease;
+	font-size: 0.76rem;
+	line-height: 1.45;
+}
+
+.ib-chart-tooltip.is-visible {
+	opacity: 1;
+}
+
+.ib-tt-head {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	font-weight: 700;
+	color: var(--tr-ink-active);
+	padding-bottom: 0.25rem;
+	margin-bottom: 0.28rem;
+	border-bottom: 1px solid var(--tr-border-light);
+}
+
+.ib-tt-row {
+	display: flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.1rem 0;
+}
+
+.ib-tt-dot {
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	flex: 0 0 8px;
+}
+
+.ib-tt-name {
+	flex: 1 1 auto;
+	color: var(--tr-text-secondary);
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.ib-tt-name small {
+	color: var(--tr-text-muted);
+	font-family: var(--font-mono);
+	font-size: 0.68rem;
+	margin-left: 0.25rem;
+}
+
+.ib-tt-val {
+	flex: 0 0 auto;
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	font-weight: 600;
+	color: var(--tr-text-primary);
+}
+
+.ib-tt-empty {
+	color: var(--tr-text-muted);
+	font-size: 0.74rem;
+}
+
+.ib-chart-legend-table {
+	margin-top: 0.65rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.ib-series-label {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.42rem;
+	border-bottom: 0 !important;
+}
+
+.ib-series-label::before {
+	content: "";
+	width: 9px;
+	height: 9px;
+	border-radius: 50%;
+	background: var(--ib-series-color, var(--color-primary));
+	flex-shrink: 0;
+}
+
+.ib-ch-summary {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.45rem;
+	margin: 0.25rem 0 0.65rem;
+}
+
+.ib-ch-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.3rem;
+	padding: 0.22rem 0.6rem;
+	border-radius: 999px;
+	border: 1px solid var(--tr-border-light);
+	background: var(--tr-bg-light);
+	color: var(--tr-text-secondary);
+	font-size: 0.78rem;
+	font-variant-numeric: tabular-nums;
+}
+
+.ib-ch-pill strong {
+	color: var(--tr-text-primary);
+}
+
+.ib-ch-pill.is-rec {
+	background: var(--color-success-light);
+	border-color: var(--btn-success-border);
+	color: var(--color-success-dark);
+}
+
+.ib-ch-pill.is-rec strong {
+	color: var(--color-success-dark);
+}
+
+body[data-page="admin-status-channel_analysis"] [data-tab-active="true"] > br {
+	display: none;
+}
+
+body[data-page="admin-status-channel_analysis"] [data-tab-active="true"] .table {
+	margin-top: 0.85rem;
+}
+
+body[data-page="admin-status-channel_analysis"] [data-tab-active="true"] .table .tr:not(.table-titles) {
+	cursor: pointer;
 }
 
 .fade-in { animation: cbFadeIn 0.25s ease; }

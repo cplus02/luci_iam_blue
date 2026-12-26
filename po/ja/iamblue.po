@@ -201,3 +201,25 @@ msgstr "新しいインターフェースを追加…"
 
 msgid "Download and install package:"
 msgstr "パッケージをダウンロードしてインストール:"
+
+# IAm Blue Charts (Realtime Graphs & Channel Analysis)
+msgid "Now"
+msgstr "現在"
+
+msgid "Detected APs"
+msgstr "検出された AP"
+
+msgid "Recommended"
+msgstr "推奨チャンネル"
+
+msgid "Quiet"
+msgstr "空きあり"
+
+msgid "No overlapping APs"
+msgstr "重複する AP はありません"
+
+msgid "Scanning…"
+msgstr "スキャン中…"
+
+msgid "Local Interface"
+msgstr "ローカルインターフェース"

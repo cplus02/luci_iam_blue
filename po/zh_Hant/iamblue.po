@@ -177,3 +177,25 @@ msgstr "新增介面…"
 
 msgid "Download and install package:"
 msgstr "下載並安裝套件："
+
+# IAm Blue Charts (Realtime Graphs & Channel Analysis)
+msgid "Now"
+msgstr "現在"
+
+msgid "Detected APs"
+msgstr "偵測到無線網路"
+
+msgid "Recommended"
+msgstr "建議頻道"
+
+msgid "Quiet"
+msgstr "較空閒"
+
+msgid "No overlapping APs"
+msgstr "此頻道無重疊的無線網路"
+
+msgid "Scanning…"
+msgstr "掃描中…"
+
+msgid "Local Interface"
+msgstr "本機介面"
