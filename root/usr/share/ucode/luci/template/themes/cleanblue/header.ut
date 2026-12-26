@@ -16,7 +16,7 @@
 		<title>{{ hostname }}{{ node?.title ? ` - ${striptags(node.title)}` : '' }} - LuCI</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="darkreader-lock">
-		<link rel="stylesheet" href="{{ media }}/cascade.css?v=20261227-26">
+		<link rel="stylesheet" href="{{ media }}/cascade.css?v=20261227-27">
 		<link rel="icon" href="{{ media }}/logo.svg" type="image/svg+xml" sizes="any">
 		{% if (node?.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ node.css }}">

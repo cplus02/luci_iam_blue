@@ -1442,6 +1442,7 @@ textarea[disabled],
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.04em;
+	white-space: nowrap;
 	border-bottom: 2px solid var(--tr-border);
 }
 
@@ -1463,6 +1464,7 @@ textarea[disabled],
 	font-weight: 400;
 	text-transform: none;
 	letter-spacing: 0;
+	white-space: normal;
 	font-size: 0.78rem;
 	background: #fafbfc;
 	border-bottom: 1px solid var(--tr-border-light);
