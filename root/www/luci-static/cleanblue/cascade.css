@@ -831,9 +831,9 @@ header [data-indicator="uci-changes"][data-style="active"] {
 
 .cb-metric-cell {
 	display: grid;
-	grid-template-columns: 2.55rem minmax(0, 1fr);
+	grid-template-columns: 2.35rem minmax(0, 1fr);
 	align-items: center;
-	gap: 0.6rem;
+	gap: 0.65rem;
 	padding: 0.2rem 0.8rem;
 	border-left: 1px solid var(--tr-border-light);
 }
@@ -846,15 +846,21 @@ header [data-indicator="uci-changes"][data-style="active"] {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.55rem;
-	height: 2.15rem;
-	border-radius: 6px;
+	width: 2.35rem;
+	height: 2.35rem;
+	border-radius: 7px;
 	background: var(--color-primary-light);
 	color: var(--color-primary-dark);
 	font-family: var(--font-mono);
 	font-size: 0.66rem;
 	font-weight: 800;
 	letter-spacing: 0.01em;
+}
+
+.cb-metric-icon svg {
+	width: 17px;
+	height: 17px;
+	display: block;
 }
 
 .cb-metric-icon.is-danger {
@@ -1794,27 +1800,27 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 17px;
-	height: 17px;
+	width: 16px;
+	height: 16px;
 	border-radius: 50%;
-	border: 1px solid var(--tr-border-medium);
-	background: var(--tr-bg-light);
-	color: var(--tr-text-muted);
-	font-family: var(--font-mono);
-	font-size: 0.68rem;
-	font-weight: 700;
-	line-height: 1;
+	border: 0;
+	background: transparent;
+	color: #94a3b8;
 	cursor: pointer;
 	padding: 0;
-	transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+	transition: color 0.14s ease, transform 0.14s ease;
+}
+
+.cb-tip-btn svg {
+	width: 15px;
+	height: 15px;
+	display: block;
 }
 
 .cb-tip:hover .cb-tip-btn,
 .cb-tip.open .cb-tip-btn,
 .cb-tip-btn:focus-visible {
-	background: var(--color-primary-light);
-	border-color: var(--color-primary);
-	color: var(--color-primary-dark);
+	color: var(--color-primary);
 	outline: none;
 }
 
@@ -2066,11 +2072,11 @@ input[type="file"] {
 	position: absolute;
 	top: 50%;
 	right: 0.65rem;
-	width: 12px;
-	height: 12px;
+	width: 11px;
+	height: 11px;
 	transform: translateY(-50%);
 	pointer-events: none;
-	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%236c757d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E") center/contain no-repeat;
+	background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512' fill='%236c757d'%3E%3Cpath d='M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z'/%3E%3C/svg%3E") center/contain no-repeat;
 }
 
 /* Native Checkbox & Radio — unified 32px control centerline */
@@ -2453,23 +2459,35 @@ input[type="radio"] {
 #cbi-network-interface .ifacebox img { width: 22px !important; height: 22px !important; padding-left: 22px !important; margin: 0 2px; vertical-align: middle; }
 #cbi-network-interface .table .td { font-variant-numeric: tabular-nums; }
 
-/* Modern Clean Blue vector icon overrides (pure CSS, leaves OpenWrt core icons untouched) */
+/* Font Awesome 6 Free Solid vector icon overrides (pure CSS, leaves OpenWrt core icons untouched) */
 img[src*="/icons/ethernet.svg"],
 img[src*="/icons/ethernet_disabled.svg"],
 img[src*="/icons/switch.svg"],
 img[src*="/icons/switch_disabled.svg"],
 img[src*="/icons/port_up.svg"],
 img[src*="/icons/port_down.svg"],
+img[src*="/icons/port_pse_up.svg"],
+img[src*="/icons/port_pse_down.svg"],
 img[src*="/icons/bridge.svg"],
 img[src*="/icons/bridge_disabled.svg"],
 img[src*="/icons/wifi.svg"],
 img[src*="/icons/wifi_disabled.svg"],
+img[src*="/icons/vlan.svg"],
+img[src*="/icons/vlan_disabled.svg"],
+img[src*="/icons/tunnel.svg"],
+img[src*="/icons/tunnel_disabled.svg"],
+img[src*="/icons/alias.svg"],
+img[src*="/icons/alias_disabled.svg"],
+img[src*="/icons/vrf.svg"],
+img[src*="/icons/vrf_disabled.svg"],
+img[src*="/icons/wireguard.svg"],
+img[src*="/icons/wireguard_disabled.svg"],
 img[src*="/icons/signal-"] {
 	box-sizing: border-box !important;
-	width: 24px !important;
-	height: 24px !important;
-	padding-left: 24px !important;
-	flex: 0 0 24px;
+	width: 20px !important;
+	height: 20px !important;
+	padding-left: 20px !important;
+	flex: 0 0 20px;
 	overflow: hidden;
 	background-position: center;
 	background-size: contain;
@@ -2483,10 +2501,22 @@ img[src*="/icons/switch.svg"] { background-image: url("icons/switch.svg"); }
 img[src*="/icons/switch_disabled.svg"] { background-image: url("icons/switch_disabled.svg"); }
 img[src*="/icons/port_up.svg"] { background-image: url("icons/port_up.svg"); }
 img[src*="/icons/port_down.svg"] { background-image: url("icons/port_down.svg"); }
+img[src*="/icons/port_pse_up.svg"] { background-image: url("icons/port_pse_up.svg"); }
+img[src*="/icons/port_pse_down.svg"] { background-image: url("icons/port_pse_down.svg"); }
 img[src*="/icons/bridge.svg"] { background-image: url("icons/bridge.svg"); }
 img[src*="/icons/bridge_disabled.svg"] { background-image: url("icons/bridge_disabled.svg"); }
 img[src*="/icons/wifi.svg"] { background-image: url("icons/wifi.svg"); }
 img[src*="/icons/wifi_disabled.svg"] { background-image: url("icons/wifi_disabled.svg"); }
+img[src*="/icons/vlan.svg"] { background-image: url("icons/vlan.svg"); }
+img[src*="/icons/vlan_disabled.svg"] { background-image: url("icons/vlan_disabled.svg"); }
+img[src*="/icons/tunnel.svg"] { background-image: url("icons/tunnel.svg"); }
+img[src*="/icons/tunnel_disabled.svg"] { background-image: url("icons/tunnel_disabled.svg"); }
+img[src*="/icons/alias.svg"] { background-image: url("icons/alias.svg"); }
+img[src*="/icons/alias_disabled.svg"] { background-image: url("icons/alias_disabled.svg"); }
+img[src*="/icons/vrf.svg"] { background-image: url("icons/vrf.svg"); }
+img[src*="/icons/vrf_disabled.svg"] { background-image: url("icons/vrf_disabled.svg"); }
+img[src*="/icons/wireguard.svg"] { background-image: url("icons/wireguard.svg"); }
+img[src*="/icons/wireguard_disabled.svg"] { background-image: url("icons/wireguard_disabled.svg"); }
 img[src*="/icons/signal-075-100.svg"] { background-image: url("icons/signal-075-100.svg"); }
 img[src*="/icons/signal-050-075.svg"] { background-image: url("icons/signal-050-075.svg"); }
 img[src*="/icons/signal-025-050.svg"] { background-image: url("icons/signal-025-050.svg"); }

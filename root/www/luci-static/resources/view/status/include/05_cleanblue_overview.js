@@ -21,6 +21,28 @@ var callLuciDHCPLeases = rpc.declare({
 	expect: { '': {} }
 });
 
+// Font Awesome Free 6.7.2 Solid icons (CC BY 4.0)
+var FA_ICONS = {
+	cpu: { vb: '0 0 512 512', d: 'M176 24c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40c-35.3 0-64 28.7-64 64l-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0 0 56-40 0c-13.3 0-24 10.7-24 24s10.7 24 24 24l40 0c0 35.3 28.7 64 64 64l0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40 56 0 0 40c0 13.3 10.7 24 24 24s24-10.7 24-24l0-40c35.3 0 64-28.7 64-64l40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0 0-56 40 0c13.3 0 24-10.7 24-24s-10.7-24-24-24l-40 0c0-35.3-28.7-64-64-64l0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40c0-13.3-10.7-24-24-24s-24 10.7-24 24l0 40-56 0 0-40zM160 128l192 0c17.7 0 32 14.3 32 32l0 192c0 17.7-14.3 32-32 32l-192 0c-17.7 0-32-14.3-32-32l0-192c0-17.7 14.3-32 32-32zm192 32l-192 0 0 192 192 0 0-192z' },
+	ram: { vb: '0 0 576 512', d: 'M64 64C28.7 64 0 92.7 0 128l0 7.4c0 6.8 4.4 12.6 10.1 16.3C23.3 160.3 32 175.1 32 192s-8.7 31.7-21.9 40.3C4.4 236 0 241.8 0 248.6L0 320l576 0 0-71.4c0-6.8-4.4-12.6-10.1-16.3C552.7 223.7 544 208.9 544 192s8.7-31.7 21.9-40.3c5.7-3.7 10.1-9.5 10.1-16.3l0-7.4c0-35.3-28.7-64-64-64L64 64zM576 352L0 352l0 64c0 17.7 14.3 32 32 32l48 0 0-32c0-8.8 7.2-16 16-16s16 7.2 16 16l0 32 96 0 0-32c0-8.8 7.2-16 16-16s16 7.2 16 16l0 32 96 0 0-32c0-8.8 7.2-16 16-16s16 7.2 16 16l0 32 96 0 0-32c0-8.8 7.2-16 16-16s16 7.2 16 16l0 32 48 0c17.7 0 32-14.3 32-32l0-64zM192 160l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32s32 14.3 32 32zm128 0l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32s32 14.3 32 32zm128 0l0 64c0 17.7-14.3 32-32 32s-32-14.3-32-32l0-64c0-17.7 14.3-32 32-32s32 14.3 32 32z' },
+	wan: { vb: '0 0 512 512', d: 'M352 256c0 22.2-1.2 43.6-3.3 64l-185.3 0c-2.2-20.4-3.3-41.8-3.3-64s1.2-43.6 3.3-64l185.3 0c2.2 20.4 3.3 41.8 3.3 64zm28.8-64l123.1 0c5.3 20.5 8.1 41.9 8.1 64s-2.8 43.5-8.1 64l-123.1 0c2.1-20.6 3.2-42 3.2-64s-1.1-43.4-3.2-64zm112.6-32l-116.7 0c-10-63.9-29.8-117.4-55.3-151.6c78.3 20.7 142 77.5 171.9 151.6zm-149.1 0l-176.6 0c6.1-36.4 15.5-68.6 27-94.7c10.5-23.6 22.2-40.7 33.5-51.5C239.4 3.2 248.7 0 256 0s16.6 3.2 27.8 13.8c11.3 10.8 23 27.9 33.5 51.5c11.6 26 20.9 58.2 27 94.7zm-209 0L18.6 160C48.6 85.9 112.2 29.1 190.6 8.4C165.1 42.6 145.3 96.1 135.3 160zM8.1 192l123.1 0c-2.1 20.6-3.2 42-3.2 64s1.1 43.4 3.2 64L8.1 320C2.8 299.5 0 278.1 0 256s2.8-43.5 8.1-64zM194.7 446.6c-11.6-26-20.9-58.2-27-94.6l176.6 0c-6.1 36.4-15.5 68.6-27 94.6c-10.5 23.6-22.2 40.7-33.5 51.5C272.6 508.8 263.3 512 256 512s-16.6-3.2-27.8-13.8c-11.3-10.8-23-27.9-33.5-51.5zM135.3 352c10 63.9 29.8 117.4 55.3 151.6C112.2 482.9 48.6 426.1 18.6 352l116.7 0zm358.1 0c-30 74.1-93.6 130.9-171.9 151.6c25.5-34.2 45.2-87.7 55.3-151.6l116.7 0z' },
+	lan: { vb: '0 0 640 512', d: 'M256 64l128 0 0 64-128 0 0-64zM240 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l48 0 0 32L32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l96 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 256 0 0 32-48 0c-26.5 0-48 21.5-48 48l0 96c0 26.5 21.5 48 48 48l160 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48l-48 0 0-32 96 0c17.7 0 32-14.3 32-32s-14.3-32-32-32l-256 0 0-32 48 0c26.5 0 48-21.5 48-48l0-96c0-26.5-21.5-48-48-48L240 0zM96 448l0-64 128 0 0 64L96 448zm320-64l128 0 0 64-128 0 0-64z' },
+	wifi: { vb: '0 0 640 512', d: 'M54.2 202.9C123.2 136.7 216.8 96 320 96s196.8 40.7 265.8 106.9c12.8 12.2 33 11.8 45.2-.9s11.8-33-.9-45.2C549.7 79.5 440.4 32 320 32S90.3 79.5 9.8 156.7C-2.9 169-3.3 189.2 8.9 202s32.5 13.2 45.2 .9zM320 256c56.8 0 108.6 21.1 148.2 56c13.3 11.7 33.5 10.4 45.2-2.8s10.4-33.5-2.8-45.2C459.8 219.2 393 192 320 192s-139.8 27.2-190.5 72c-13.3 11.7-14.5 31.9-2.8 45.2s31.9 14.5 45.2 2.8c39.5-34.9 91.3-56 148.2-56zm64 160a64 64 0 1 0 -128 0 64 64 0 1 0 128 0z' }
+};
+
+function makeFaIcon(key) {
+	var spec = FA_ICONS[key];
+	var ns = 'http://www.w3.org/2000/svg';
+	var svg = document.createElementNS(ns, 'svg');
+	svg.setAttribute('viewBox', spec.vb);
+	svg.setAttribute('aria-hidden', 'true');
+	var p = document.createElementNS(ns, 'path');
+	p.setAttribute('fill', 'currentColor');
+	p.setAttribute('d', spec.d);
+	svg.appendChild(p);
+	return svg;
+}
+
 // Track previous WAN byte counters across 5s LuCI poll ticks for live speed
 var prevWanSample = null;
 
@@ -234,23 +256,23 @@ return baseclass.extend({
 
 		var metricCells = [
 			E('div', { 'class': 'cb-metric-cell' }, [
-				E('div', { 'class': 'cb-metric-icon' }, [ E('span', {}, [ 'CPU' ]) ]),
+				E('div', { 'class': 'cb-metric-icon', 'title': 'CPU' }, [ makeFaIcon('cpu') ]),
 				E('div', { 'class': 'cb-metric-copy' }, [
-					E('div', { 'class': 'cb-metric-label' }, [ _('Load Average') ]),
+					E('div', { 'class': 'cb-metric-label' }, [ 'CPU · ' + _('Load') ]),
 					E('div', { 'class': 'cb-metric-value' }, [ loadStr ]),
 					E('div', { 'class': 'cb-metric-sub' }, [ cpuSub ])
 				])
 			]),
 			E('div', { 'class': 'cb-metric-cell' }, [
-				E('div', { 'class': 'cb-metric-icon is-info' }, [ E('span', {}, [ 'RAM' ]) ]),
+				E('div', { 'class': 'cb-metric-icon is-info', 'title': 'RAM' }, [ makeFaIcon('ram') ]),
 				E('div', { 'class': 'cb-metric-copy' }, [
-					E('div', { 'class': 'cb-metric-label' }, [ _('Total Available') ]),
+					E('div', { 'class': 'cb-metric-label' }, [ _('Memory Available') ]),
 					E('div', { 'class': 'cb-metric-value' }, [ memAvail.toFixed(1) + ' MiB' ]),
 					E('div', { 'class': 'cb-metric-sub' }, [ memPct + '% / ' + memTotal.toFixed(0) + ' MiB' ])
 				])
 			]),
 			E('div', { 'class': 'cb-metric-cell' }, [
-				E('div', { 'class': 'cb-metric-icon ' + (wanUp ? 'is-success' : 'is-danger') }, [ E('span', {}, [ 'WAN' ]) ]),
+				E('div', { 'class': 'cb-metric-icon ' + (wanUp ? 'is-success' : 'is-danger'), 'title': 'WAN' }, [ makeFaIcon('wan') ]),
 				E('div', { 'class': 'cb-metric-copy' }, [
 					E('div', { 'class': 'cb-metric-label' }, [ 'WAN' ]),
 					E('div', { 'class': 'cb-metric-value' }, [ wanVal ]),
@@ -258,7 +280,7 @@ return baseclass.extend({
 				])
 			]),
 			E('div', { 'class': 'cb-metric-cell' }, [
-				E('div', { 'class': 'cb-metric-icon' }, [ E('span', {}, [ 'LAN' ]) ]),
+				E('div', { 'class': 'cb-metric-icon', 'title': 'LAN' }, [ makeFaIcon('lan') ]),
 				E('div', { 'class': 'cb-metric-copy' }, [
 					E('div', { 'class': 'cb-metric-label' }, [ 'LAN' ]),
 					E('div', { 'class': 'cb-metric-value' }, [ lanVal ]),
@@ -312,7 +334,7 @@ return baseclass.extend({
 
 			metricCells.push(
 				E('div', { 'class': 'cb-metric-cell' }, [
-					E('div', { 'class': 'cb-metric-icon ' + (activeRadios > 0 ? 'is-warning' : 'is-neutral') }, [ E('span', {}, [ 'Wi-Fi' ]) ]),
+					E('div', { 'class': 'cb-metric-icon ' + (activeRadios > 0 ? 'is-warning' : 'is-neutral'), 'title': 'Wi-Fi' }, [ makeFaIcon('wifi') ]),
 					E('div', { 'class': 'cb-metric-copy' }, [
 						E('div', { 'class': 'cb-metric-label' }, [ _('Wireless') ]),
 						E('div', { 'class': 'cb-metric-value' }, [ wifiVal ]),

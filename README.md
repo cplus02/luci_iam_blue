@@ -2,6 +2,35 @@
 
 A crisp, bright, high-legibility OpenWrt LuCI theme designed for everyday router administration, with full compatibility across all standard LuCI pages and ucode templates.
 
+[1.0.0 Release Notes｜繁體中文・日本語・English](RELEASE-1.0.0.md)
+
+## Screenshots
+
+### Status Overview Dashboard
+Equal 5-column live metric strip (`CPU`, `RAM`, `WAN`, `LAN`, `Wi-Fi`), conditional hardware-offload pills, and jitter-free `tabular-nums` updates.
+
+![Status Overview Dashboard](docs/screenshots/overview.png)
+
+### Wireless Tree & Jitter-Free Associated Stations
+Collapsible `radio0` / `radio1` → SSID tree hierarchy with branch connectors, consolidated `⋯` row actions, and fixed-width single-line RX/TX rates that never shift on 5-second refreshes.
+
+![Wireless Overview and Associated Stations](docs/screenshots/wireless.png)
+
+### Interfaces & Consolidated Row Actions (`⋯`)
+Pure-CSS custom vector icons for Ethernet, Switch, Bridge, and Wi-Fi devices, tidy `⋯` overflow menus separating destructive actions, and a restrained 4-role button palette.
+
+![Network Interfaces with Action Menu](docs/screenshots/interfaces.png)
+
+### Clean Form Alignment & Inline Help Tips (`?`)
+Unified 32px form control alignment, side-by-side action groups, and hover/click `?` popovers that keep verbose descriptions out of the way until needed.
+
+![System Properties with Help Tip Popover](docs/screenshots/system-tips.png)
+
+### Login Screen
+Focused blue-gradient login card with `OpenWRT` watermark and zero background script clutter.
+
+![Login Screen](docs/screenshots/login.png)
+
 ## Features
 
 - **Clean Blue Visual System**: Light canvas (`#f8f9fa`), crisp white cards (`#ffffff`), restrained 4-role button palette (Clean Blue primary, Neutral secondary, Amber caution, Red danger), fixed 64px top bar with hover + click dropdown navigation, and sticky page titles & tab strips.
@@ -15,7 +44,7 @@ A crisp, bright, high-legibility OpenWrt LuCI theme designed for everyday router
   - **Consolidated Row Actions (`⋯`)**: Rows with 3+ action buttons (`Wireless`, `Interfaces`, `Startup`, `Processes`, `Firewall`, etc.) keep the primary action visible and tuck secondary & destructive actions into a tidy overflow menu.
   - **Inline Help Tips (`?`)**: Compact hover/click popovers beside field labels replace verbose multi-line descriptions to keep forms scannable and aligned.
   - **Jitter-Free Associated Stations**: Fixed desktop column widths, single-line RX/TX rates, and `tabular-nums` prevent table jumping on 5-second status refreshes.
-  - **Pure-CSS Vector Icons**: Crisp custom SVG icons for Ethernet, Switch, Bridge, Ports, Wi-Fi, and Signal Strength without modifying OpenWrt's built-in `/www/luci-static/resources/icons/`.
+  - **Font Awesome Free Vector Icons**: Unified Font Awesome 6 Free Solid SVG icons for Ethernet, Switch, Bridge, Ports, VLAN, Tunnel, WireGuard, Wi-Fi, Signal Strength, and UI controls — bundled locally for 100% offline use without modifying OpenWrt's built-in `/www/luci-static/resources/icons/`.
 
 ## Requirements
 
@@ -32,7 +61,7 @@ ROUTER_HOST=192.168.1.1 ./deploy.sh
 With a custom SSH key or non-default router IP:
 
 ```bash
-ROUTER_HOST=192.168.8.1 SSH_KEY=~/.ssh/id_ed25519 ./deploy.sh
+ROUTER_HOST=10.0.0.1 SSH_KEY=~/.ssh/id_ed25519 ./deploy.sh
 ```
 
 Install without switching the active theme immediately:
@@ -43,7 +72,7 @@ ROUTER_HOST=192.168.1.1 ACTIVATE=0 ./deploy.sh
 
 ## Install from Release Tarball (on the router)
 
-Download `luci-theme-cleanblue-1.0.0.tar.gz` from [Releases](https://github.com/cplus02/luci_clean_blue/releases), copy it to the router, and run:
+Download `luci-theme-cleanblue-1.0.0.tar.gz` and `SHA256SUMS` from [Releases](https://github.com/cplus02/luci_clean_blue/releases), verify the checksum, copy the tarball to the router, and run:
 
 ```sh
 tar -xzf luci-theme-cleanblue-1.0.0.tar.gz -C /
@@ -81,4 +110,6 @@ uci commit luci
 
 ## License
 
-[Apache-2.0](LICENSE)
+Theme code and templates are licensed under the [GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)](LICENSE).
+
+Bundled interface and UI icons are derived from **Font Awesome Free 6.7.2** ([CC BY 4.0](https://fontawesome.com/license/free)); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

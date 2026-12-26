@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ROUTER_HOST="${ROUTER_HOST:-192.168.1.1}"
+ROUTER_HOST="${1:-${ROUTER_HOST:-192.168.1.1}}"
 ROUTER_USER="${ROUTER_USER:-root}"
 SSH_KEY="${SSH_KEY:-}"
 
