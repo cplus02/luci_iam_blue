@@ -178,6 +178,6 @@ uci commit luci
 
 ## License
 
-Theme code and templates are licensed under the [GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)](LICENSE).
+Theme code and templates are licensed under the [GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)](LICENSE), which incorporates the [GNU General Public License v3.0](COPYING.GPL).
 
-Bundled interface and UI icons are derived from **Font Awesome Free 6.7.2** ([CC BY 4.0](https://fontawesome.com/license/free)); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Bundled interface and UI icons are derived from **Font Awesome Free 6.7.2** ([CC BY 4.0](https://fontawesome.com/license/free)), and the OpenWrt emblem geometry is derived from **OpenWrt LuCI** (Apache-2.0); see [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md) for full attribution and trademark notices.

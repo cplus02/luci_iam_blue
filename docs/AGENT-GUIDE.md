@@ -10,7 +10,8 @@ This guide equips an AI coding agent to install, customize, extend, verify, and 
 luci_clean_blue/
 ├── Makefile                                  # OpenWrt package definition (LGPL-3.0-or-later)
 ├── LICENSE                                   # GNU LGPL v3.0
-├── THIRD-PARTY-NOTICES.md                    # Font Awesome Free 6.7.2 (CC BY 4.0) attribution
+├── COPYING.GPL                               # GNU GPL v3.0 (required companion to LGPL v3.0)
+├── THIRD-PARTY-NOTICES.md                    # Font Awesome 6.7.2 (CC BY 4.0) & OpenWrt LuCI notices
 ├── RELEASE-1.0.0.md                          # Trilingual release notes (繁體中文 / 日本語 / English)
 ├── README.md                                 # Trilingual documentation & screenshots
 ├── deploy.sh                                 # SSH tar-pipe installer (no sftp-server required)

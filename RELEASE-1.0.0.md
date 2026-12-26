@@ -44,7 +44,7 @@ Or deploy directly over SSH from a clone of this repository: `ROUTER_HOST=192.16
 
 [Theme source archive](https://github.com/cplus02/luci_clean_blue/archive/refs/tags/v1.0.0.tar.gz) · [Documentation & installation guide](https://github.com/cplus02/luci_clean_blue/blob/v1.0.0/README.md) · [Third-party notices](https://github.com/cplus02/luci_clean_blue/blob/v1.0.0/THIRD-PARTY-NOTICES.md)
 
-Theme code and templates are licensed under the [GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)](https://github.com/cplus02/luci_clean_blue/blob/v1.0.0/LICENSE). Bundled vector icons are derived from Font Awesome Free 6.7.2 (CC BY 4.0); see `THIRD-PARTY-NOTICES.md`.
+Theme code and templates are licensed under the [GNU Lesser General Public License v3.0 or later (LGPL-3.0-or-later)](https://github.com/cplus02/luci_clean_blue/blob/v1.0.0/LICENSE) (incorporating [GNU GPL v3.0](https://github.com/cplus02/luci_clean_blue/blob/v1.0.0/COPYING.GPL)). Bundled vector icons are derived from Font Awesome Free 6.7.2 (CC BY 4.0) and the OpenWrt emblem geometry from `openwrt/luci` (Apache-2.0); see `THIRD-PARTY-NOTICES.md`.
 
 ## SHA-256
 
