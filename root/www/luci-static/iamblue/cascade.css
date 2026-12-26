@@ -1,6 +1,6 @@
 /* =========================================================================
- * luci-theme-cleanblue — OpenWrt LuCI Theme inspired by Clean Blue Design System
- * Full Bootstrap DOM compatibility + Clean Blue Precision Light Visual Language
+ * luci-theme-iamblue — OpenWrt LuCI Theme inspired by IAm Blue Design System
+ * Full Bootstrap DOM compatibility + IAm Blue Precision Light Visual Language
  * ========================================================================= */
 
 :root {
@@ -8,7 +8,7 @@
 	--font-sans: 'Noto Sans TC', 'PingFang TC', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
 	--font-mono: 'Noto Sans Mono', 'SF Mono', Menlo, Consolas, Monaco, ui-monospace, monospace;
 
-	/* Clean Blue Canonical Brand & Semantic Colors */
+	/* IAm Blue Canonical Brand & Semantic Colors */
 	--color-primary: #4a90e2;
 	--color-primary-rgb: 74, 144, 226;
 	--color-primary-dark: #357abd;
@@ -27,7 +27,7 @@
 	--color-info-dark: #31b0d5;
 	--color-info-light: #d9edf7;
 
-	/* Clean Blue Surfaces & Borders */
+	/* IAm Blue Surfaces & Borders */
 	--tr-bg-body: #f8f9fa;
 	--tr-bg-header: #ffffff;
 	--tr-bg-sidebar: #f5f6f7;
@@ -51,7 +51,7 @@
 	--tr-shadow-md: 0 4px 10px rgba(15, 23, 42, 0.1);
 	--tr-shadow-lg: 0 12px 28px rgba(15, 23, 42, 0.16);
 
-	/* Clean Blue Signature Muted-Solid Pastel Buttons */
+	/* IAm Blue Signature Muted-Solid Pastel Buttons */
 	--btn-border-width: 2px;
 	--btn-radius: 6px;
 
@@ -347,7 +347,7 @@ dl dd { margin-left: 0.6rem; }
 .hidden { display: none; }
 
 /* =========================================================================
- * Fixed 64px Top Header (Clean Blue Chrome)
+ * Fixed 64px Top Header (IAm Blue Chrome)
  * ========================================================================= */
 header.cb-header {
 	position: fixed;
@@ -410,7 +410,7 @@ header.cb-header {
 	flex: 0 0 auto;
 }
 
-/* Signature Clean Blue Cobalt-Blue 42x42 Product Mark + OpenWrt Emblem */
+/* Signature IAm Blue Cobalt-Blue 42x42 Product Mark + OpenWrt Emblem */
 .app-product-mark {
 	--product-mark-blue: #0066cc;
 	position: relative;
@@ -553,7 +553,7 @@ header .nav > li.open > a.menu::after {
 	transform: rotate(180deg);
 }
 
-/* Dropdown Menus (Clean Blue SPEC-DRP-001) + seamless hover bridge */
+/* Dropdown Menus (IAm Blue SPEC-DRP-001) + seamless hover bridge */
 header .nav .dropdown-menu {
 	position: absolute;
 	top: calc(100% + 6px);
@@ -671,7 +671,7 @@ header [data-indicator="uci-changes"][data-style="active"] {
 }
 
 /* =========================================================================
- * Clean Blue Overview Hero & 4-Metric Strip (05_cleanblue_overview.js)
+ * IAm Blue Overview Hero & 4-Metric Strip (05_iamblue_overview.js)
  * ========================================================================= */
 .cbi-section:has(.cb-overview-wrap) {
 	background: transparent !important;
@@ -832,7 +832,7 @@ header [data-indicator="uci-changes"][data-style="active"] {
 .cb-metric-cell {
 	display: grid;
 	grid-template-columns: 2.35rem minmax(0, 1fr);
-	align-items: center;
+	align-items: start;
 	gap: 0.65rem;
 	padding: 0.2rem 0.8rem;
 	border-left: 1px solid var(--tr-border-light);
@@ -848,6 +848,7 @@ header [data-indicator="uci-changes"][data-style="active"] {
 	justify-content: center;
 	width: 2.35rem;
 	height: 2.35rem;
+	margin-top: 0.18rem;
 	border-radius: 7px;
 	background: var(--color-primary-light);
 	color: var(--color-primary-dark);
@@ -1100,7 +1101,7 @@ body[data-page='admin-status-overview'] .cbi-title .label.notice {
 }
 
 /* =========================================================================
- * Signature Clean Blue Tab Strip (ul.tabs & ul.cbi-tabmenu)
+ * Signature IAm Blue Tab Strip (ul.tabs & ul.cbi-tabmenu)
  * ========================================================================= */
 ul.tabs,
 ul.cbi-tabmenu {
@@ -1226,7 +1227,7 @@ body:not(.cb-has-top-tabs) #view > div > div > ul.cbi-tabmenu {
 }
 
 /* =========================================================================
- * Signature Clean Blue Muted-Solid Pastel Button System (.btn, .cbi-button)
+ * Signature IAm Blue Muted-Solid Pastel Button System (.btn, .cbi-button)
  * ========================================================================= */
 button,
 input[type="button"],
@@ -1274,7 +1275,7 @@ input[type="submit"],
 	box-shadow: 0 0 0 0.2rem rgba(var(--color-primary-rgb), 0.28);
 }
 
-/* Primary (Clean Blue — Save & Apply / Edit / Add / Active Enable) */
+/* Primary (IAm Blue — Save & Apply / Edit / Add / Active Enable) */
 .btn.primary,
 .cbi-button-apply,
 .cbi-button-edit,
@@ -1790,7 +1791,7 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	line-height: 1.35;
 }
 
-/* Clean Blue-style inline Help Tip (? icon — hover or click to reveal .cbi-value-description) */
+/* IAm Blue-style inline Help Tip (? icon — hover or click to reveal .cbi-value-description) */
 .cb-tip {
 	position: relative;
 	display: inline-flex;
@@ -2812,7 +2813,7 @@ img[src*="/icons/signal-none.svg"] { background-image: url("icons/signal-none.sv
 		table-layout: fixed;
 	}
 	.table.assoclist .th:nth-of-type(1),
-	.table.assoclist .td:nth-of-type(1) { width: 256px; }
+	.table.assoclist .td:nth-of-type(1) { width: 266px; }
 	.table.assoclist .th:nth-of-type(2),
 	.table.assoclist .td:nth-of-type(2) { width: 152px; }
 	.table.assoclist .th:nth-of-type(3),
@@ -2822,7 +2823,7 @@ img[src*="/icons/signal-none.svg"] { background-image: url("icons/signal-none.sv
 	.table.assoclist .th:nth-of-type(5),
 	.table.assoclist .td:nth-of-type(5) { width: 416px; }
 	.table.assoclist .th:nth-of-type(6),
-	.table.assoclist .td:nth-of-type(6) { width: 124px; }
+	.table.assoclist .td:nth-of-type(6) { width: 118px; }
 }
 
 /* Keep DHCP lease MAC / IP / remaining time on single unbroken lines */
@@ -2837,7 +2838,7 @@ img[src*="/icons/signal-none.svg"] { background-image: url("icons/signal-none.sv
 }
 
 /* =========================================================================
- * Alerts (.alert-message — Clean Blue Toast Palette with 4px Left Accent Bar)
+ * Alerts (.alert-message — IAm Blue Toast Palette with 4px Left Accent Bar)
  * ========================================================================= */
 .alert-message {
 	position: relative;
@@ -3240,7 +3241,7 @@ body.blank-page {
 }
 
 /* =========================================================================
- * Fixed 50px Bottom Footer (Clean Blue Chrome)
+ * Fixed 50px Bottom Footer (IAm Blue Chrome)
  * ========================================================================= */
 footer.cb-footer {
 	position: fixed;

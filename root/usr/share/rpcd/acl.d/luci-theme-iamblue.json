@@ -1,6 +1,6 @@
 {
-	"luci-theme-cleanblue-telemetry": {
-		"description": "Read-only hardware thermal, fan, and offload telemetry for Clean Blue overview",
+	"luci-theme-iamblue-telemetry": {
+		"description": "Read-only hardware thermal, fan, and offload telemetry for IAm Blue overview",
 		"read": {
 			"file": {
 				"/sys/class/thermal/thermal_zone0/temp": [ "read" ],

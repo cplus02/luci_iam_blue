@@ -67,38 +67,38 @@ return baseclass.extend({
 		// 1. Hardware / Flow Offloading (PPE / MediaTek WED / Generic)
 		if (ppeCount != null) {
 			rows.push([
-				'Wired PPE Offload',
+				_('Wired PPE Offload'),
 				E('span', { 'class': 'cb-hw-val' }, [
-					E('span', { 'class': 'label ' + (hwOffload ? 'success' : '') }, [ hwOffload ? 'HW_OFFLOAD' : _('Disabled') ]),
+					E('span', { 'class': 'label ' + (hwOffload ? 'success' : '') }, [ hwOffload ? _('HW Offload') : _('Disabled') ]),
 					' ',
-					E('span', { 'class': 'cb-mono' }, [ '%d active hardware flows'.format(ppeCount) ])
+					E('span', { 'class': 'cb-mono' }, [ _('%d active hardware flows').format(ppeCount) ])
 				])
 			]);
 		} else if (wedCount != null) {
 			rows.push([
-				'MediaTek PPE / WED',
+				_('MediaTek PPE / WED'),
 				E('span', { 'class': 'cb-hw-val' }, [
-					E('span', { 'class': 'label ' + (hwOffload ? 'success' : '') }, [ hwOffload ? 'HW_OFFLOAD' : _('Disabled') ]),
+					E('span', { 'class': 'label ' + (hwOffload ? 'success' : '') }, [ hwOffload ? _('HW Offload') : _('Disabled') ]),
 					' ',
-					E('span', { 'class': 'cb-mono' }, [ '%d bound entries'.format(wedCount) ])
+					E('span', { 'class': 'cb-mono' }, [ _('%d bound entries').format(wedCount) ])
 				])
 			]);
 		} else if (hwOffload || swOffload) {
 			rows.push([
-				'Flow Offloading',
-				E('span', { 'class': 'label success' }, [ hwOffload ? 'Hardware Offloading' : 'Software Offloading' ])
+				_('Flow Offloading'),
+				E('span', { 'class': 'label success' }, [ hwOffload ? _('Hardware Offloading') : _('Software Offloading') ])
 			]);
 		}
 
 		// 2. Wireless NSS Offload (Qualcomm IPQ)
 		if (nssStats != null) {
 			rows.push([
-				'Wireless NSS Offload',
+				_('Wireless NSS Offload'),
 				E('span', { 'class': 'cb-hw-val' }, [
-					E('span', { 'class': 'label ' + (nssEnabled ? 'success' : '') }, [ nssEnabled ? 'ACTIVE' : _('Disabled') ]),
+					E('span', { 'class': 'label ' + (nssEnabled ? 'success' : '') }, [ nssEnabled ? _('Active') : _('Disabled') ]),
 					' ',
 					E('span', { 'class': 'cb-mono' }, [
-						'bound %d · pushed %d · fw err %d'.format(nssStats.bound, nssStats.pushed, nssStats.err)
+						_('bound %d · pushed %d · fw err %d').format(nssStats.bound, nssStats.pushed, nssStats.err)
 					])
 				])
 			]);

@@ -1,0 +1,203 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-theme-iamblue 1.0.0\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# IAm Blue Overview & Hardware Telemetry
+msgid "CPU Load"
+msgstr "CPU 負荷"
+
+msgid "Memory Available"
+msgstr "利用可能メモリー"
+
+msgid "Temp"
+msgstr "温度"
+
+msgid "Standby"
+msgstr "待機中"
+
+msgid "Standby (0 RPM)"
+msgstr "待機中 (0 RPM)"
+
+msgid "PPE HW Offload"
+msgstr "PPE HW オフロード"
+
+msgid "WED HW Offload"
+msgstr "WED HW オフロード"
+
+msgid "HW Offload"
+msgstr "HW オフロード"
+
+msgid "SW Offload"
+msgstr "SW オフロード"
+
+msgid "NSS Wi-Fi"
+msgstr "NSS Wi-Fi"
+
+msgid "Hardware Acceleration & Sensors"
+msgstr "ハードウェアアクセラレーションとセンサー"
+
+msgid "Wired PPE Offload"
+msgstr "有線 PPE オフロード"
+
+msgid "MediaTek PPE / WED"
+msgstr "MediaTek PPE / WED"
+
+msgid "Flow Offloading"
+msgstr "フローオフロード"
+
+msgid "Hardware Offloading"
+msgstr "ハードウェアオフロード"
+
+msgid "Software Offloading"
+msgstr "ソフトウェアオフロード"
+
+msgid "Wireless NSS Offload"
+msgstr "無線 NSS オフロード"
+
+msgid "Active"
+msgstr "有効"
+
+msgid "%d active hardware flows"
+msgstr "%d 件のハードウェアフロー"
+
+msgid "%d bound entries"
+msgstr "%d 件のバインド済みエントリ"
+
+msgid "bound %d · pushed %d · fw err %d"
+msgstr "バインド %d · 転送 %d · FW エラー %d"
+
+msgid "Thermal Sensors"
+msgstr "温度センサー"
+
+msgid "Cooling Fan"
+msgstr "冷却ファン"
+
+msgid "device"
+msgstr "台の機器"
+
+msgid "devices"
+msgstr "台の機器"
+
+msgid "conns"
+msgstr "接続"
+
+msgid "client"
+msgstr "台接続"
+
+msgid "clients"
+msgstr "台接続"
+
+msgid "All radios off"
+msgstr "無線オフ"
+
+msgid "No uplink"
+msgstr "未接続"
+
+# IAm Blue Interactive UI
+msgid "Help"
+msgstr "ヘルプ"
+
+msgid "More actions"
+msgstr "その他の操作"
+
+msgid "Toggle SSIDs"
+msgstr "SSID の表示切替"
+
+msgid "Toggle navigation"
+msgstr "ナビゲーション切替"
+
+msgid "Lua compatibility mode active"
+msgstr "Lua 互換モード有効"
+
+# System Log / Kernel Log & Core UI Completions (Japanese)
+msgid "Scroll to head"
+msgstr "先頭へ移動"
+
+msgid "Scroll to tail"
+msgstr "末尾へ移動"
+
+msgid "Reverse sort"
+msgstr "逆順ソート"
+
+msgid "Max rows:"
+msgstr "最大行数:"
+
+msgid "facility:"
+msgstr "ファシリティ:"
+
+msgid "severity:"
+msgstr "重要度:"
+
+msgid "between:"
+msgstr "開始:"
+
+msgid "and:"
+msgstr "終了:"
+
+msgid "and above"
+msgstr "以上"
+
+msgid "DHCP Leases"
+msgstr "DHCP リース"
+
+msgid "DHCPv6 Leases"
+msgstr "DHCPv6 リース"
+
+msgid "Password Policy"
+msgstr "パスワードポリシー"
+
+msgid "Repo Public Keys"
+msgstr "リポジトリ公開鍵"
+
+msgid "HTTP(S) Access"
+msgstr "HTTP(S) アクセス"
+
+msgid "SSH Access"
+msgstr "SSH アクセス"
+
+msgid "Switch/VLAN config"
+msgstr "スイッチ / VLAN 設定"
+
+msgid "Plugins"
+msgstr "プラグイン"
+
+msgid "Services"
+msgstr "サービス"
+
+msgid "Custom Rules"
+msgstr "カスタムルール"
+
+msgid "DHCP"
+msgstr "DHCP"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Start"
+msgstr "開始"
+
+msgid "Reload"
+msgstr "再読み込み"
+
+msgid "Kill"
+msgstr "強制終了"
+
+msgid "Free"
+msgstr "空き"
+
+msgid "Add new interface..."
+msgstr "新しいインターフェースを追加…"
+
+msgid "Add new interface…"
+msgstr "新しいインターフェースを追加…"
+
+msgid "Download and install package:"
+msgstr "パッケージをダウンロードしてインストール:"

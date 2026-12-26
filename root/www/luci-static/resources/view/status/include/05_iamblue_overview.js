@@ -167,19 +167,19 @@ return baseclass.extend({
 		// Hero conditional capability pills
 		var pills = [];
 		if (hwOffload) {
-			if (hasPpe) pills.push(E('span', { 'class': 'cb-hero-pill' }, [ 'PPE HW Offload' ]));
-			else if (hasMtkWed) pills.push(E('span', { 'class': 'cb-hero-pill' }, [ 'WED HW Offload' ]));
-			else pills.push(E('span', { 'class': 'cb-hero-pill' }, [ 'HW Offload' ]));
+			if (hasPpe) pills.push(E('span', { 'class': 'cb-hero-pill' }, [ _('PPE HW Offload') ]));
+			else if (hasMtkWed) pills.push(E('span', { 'class': 'cb-hero-pill' }, [ _('WED HW Offload') ]));
+			else pills.push(E('span', { 'class': 'cb-hero-pill' }, [ _('HW Offload') ]));
 		} else if (swOffload) {
-			pills.push(E('span', { 'class': 'cb-hero-pill' }, [ 'SW Offload' ]));
+			pills.push(E('span', { 'class': 'cb-hero-pill' }, [ _('SW Offload') ]));
 		}
 		if (nssOffload && hasNss) {
-			pills.push(E('span', { 'class': 'cb-hero-pill' }, [ 'NSS Wi-Fi' ]));
+			pills.push(E('span', { 'class': 'cb-hero-pill' }, [ _('NSS Wi-Fi') ]));
 		}
 
 		var heroMeta = [ E('span', { 'class': 'cb-hero-meta-uptime' }, [ _('Uptime') + ': ' + uptimeStr ]) ];
 		if (hasTemp) {
-			heroMeta.push(E('span', { 'class': 'cb-hero-meta-temp' }, [ 'Temp: ' + tempStr + (fanStr ? ' (' + fanStr + ')' : '') ]));
+			heroMeta.push(E('span', { 'class': 'cb-hero-meta-temp' }, [ _('Temp') + ': ' + tempStr + (fanStr ? ' (' + fanStr + ')' : '') ]));
 		}
 		heroMeta.push(E('span', {}, [ releaseDesc ]));
 
@@ -258,7 +258,7 @@ return baseclass.extend({
 			E('div', { 'class': 'cb-metric-cell' }, [
 				E('div', { 'class': 'cb-metric-icon', 'title': 'CPU' }, [ makeFaIcon('cpu') ]),
 				E('div', { 'class': 'cb-metric-copy' }, [
-					E('div', { 'class': 'cb-metric-label' }, [ 'CPU · ' + _('Load') ]),
+					E('div', { 'class': 'cb-metric-label' }, [ _('CPU Load') ]),
 					E('div', { 'class': 'cb-metric-value' }, [ loadStr ]),
 					E('div', { 'class': 'cb-metric-sub' }, [ cpuSub ])
 				])

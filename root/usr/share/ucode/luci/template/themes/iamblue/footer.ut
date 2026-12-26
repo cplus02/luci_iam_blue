@@ -15,7 +15,7 @@
 				<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
 			</div>
 		</footer>
-		<script>L.require('menu-cleanblue')</script>
+		<script>L.require('menu-iamblue')</script>
 		{% endif %}
 	</body>
 </html>

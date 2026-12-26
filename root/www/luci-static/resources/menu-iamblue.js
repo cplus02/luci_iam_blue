@@ -253,11 +253,16 @@ return baseclass.extend({
 	},
 
 	enhanceRowActions() {
+		const norm = (s) => (s || '').trim().toLowerCase();
+		const matchLabels = (btn, keys) => {
+			const txt = norm(btn.textContent || btn.value);
+			return keys.some((k) => txt === norm(k) || txt === norm(_(k)));
+		};
+
 		const isDestructive = (btn) => {
 			const cls = btn.className || '';
-			const txt = (btn.textContent || btn.value || '').trim();
 			return /\b(cbi-button-remove|cbi-button-negative|remove|down)\b/.test(cls) ||
-				/^(Delete|Remove|Stop|Kill|Terminate|Disable)$/i.test(txt);
+				matchLabels(btn, ['Delete', 'Remove', 'Stop', 'Kill', 'Terminate', 'Disable']);
 		};
 
 		const isDragOrOrder = (btn) => {
@@ -266,17 +271,17 @@ return baseclass.extend({
 		};
 
 		const pickPrimary = (btns) => {
-			// 1. Edit / Configure
-			let p = btns.find((b) => /\bcbi-button-edit\b/.test(b.className) || /^(Edit|Configure)/i.test((b.textContent || '').trim()));
+			// 1. Edit / Configure (CSS class or localized label)
+			let p = btns.find((b) => /\bcbi-button-edit\b/.test(b.className) || matchLabels(b, ['Edit', 'Configure']));
 			if (p) return p;
 			// 2. Add (Wireless radio rows)
-			p = btns.find((b) => /\bcbi-button-add\b/.test(b.className));
+			p = btns.find((b) => /\bcbi-button-add\b/.test(b.className) || matchLabels(b, ['Add']));
 			if (p) return p;
 			// 3. Enabled / Disabled status toggle (System Startup)
-			p = btns.find((b) => /^(Enabled|Disabled)$/i.test((b.textContent || '').trim()));
+			p = btns.find((b) => matchLabels(b, ['Enabled', 'Disabled']));
 			if (p) return p;
 			// 4. Processes (Hang Up / Terminate / Kill): fold all into menu
-			if (btns.every((b) => /^(Hang Up|Terminate|Kill)$/i.test((b.textContent || '').trim())))
+			if (btns.every((b) => matchLabels(b, ['Hang Up', 'Terminate', 'Kill'])))
 				return null;
 			// 5. Fallback: first non-destructive button
 			return btns.find((b) => !isDestructive(b)) || null;

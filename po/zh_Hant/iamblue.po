@@ -1,0 +1,179 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: luci-theme-iamblue 1.0.0\n"
+"Language: zh_TW\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+# IAm Blue Overview & Hardware Telemetry
+msgid "CPU Load"
+msgstr "CPU 負載"
+
+msgid "Memory Available"
+msgstr "可用記憶體"
+
+msgid "Temp"
+msgstr "溫度"
+
+msgid "Standby"
+msgstr "待機"
+
+msgid "Standby (0 RPM)"
+msgstr "待機 (0 RPM)"
+
+msgid "PPE HW Offload"
+msgstr "PPE 硬體加速"
+
+msgid "WED HW Offload"
+msgstr "WED 硬體加速"
+
+msgid "HW Offload"
+msgstr "硬體加速"
+
+msgid "SW Offload"
+msgstr "軟體加速"
+
+msgid "NSS Wi-Fi"
+msgstr "NSS Wi-Fi"
+
+msgid "Hardware Acceleration & Sensors"
+msgstr "硬體加速與感測器"
+
+msgid "Wired PPE Offload"
+msgstr "有線 PPE 硬體加速"
+
+msgid "MediaTek PPE / WED"
+msgstr "MediaTek PPE / WED 加速"
+
+msgid "Flow Offloading"
+msgstr "封包加速 (Flow Offloading)"
+
+msgid "Hardware Offloading"
+msgstr "硬體加速"
+
+msgid "Software Offloading"
+msgstr "軟體加速"
+
+msgid "Wireless NSS Offload"
+msgstr "無線 NSS 硬體加速"
+
+msgid "Active"
+msgstr "運作中"
+
+msgid "%d active hardware flows"
+msgstr "%d 條硬體加速連線"
+
+msgid "%d bound entries"
+msgstr "%d 筆已繫結項目"
+
+msgid "bound %d · pushed %d · fw err %d"
+msgstr "已繫結 %d · 已推送 %d · 韌體錯誤 %d"
+
+msgid "Thermal Sensors"
+msgstr "溫度感測器"
+
+msgid "Cooling Fan"
+msgstr "散熱風扇"
+
+msgid "device"
+msgstr "台裝置"
+
+msgid "devices"
+msgstr "台裝置"
+
+msgid "conns"
+msgstr "連線"
+
+msgid "client"
+msgstr "台裝置"
+
+msgid "clients"
+msgstr "台裝置"
+
+msgid "All radios off"
+msgstr "所有無線電已關閉"
+
+msgid "No uplink"
+msgstr "無對外連線"
+
+# IAm Blue Interactive UI
+msgid "Help"
+msgstr "說明"
+
+msgid "More actions"
+msgstr "更多操作"
+
+msgid "Toggle SSIDs"
+msgstr "展開或收合 SSID"
+
+msgid "Toggle navigation"
+msgstr "切換導覽選單"
+
+msgid "Lua compatibility mode active"
+msgstr "已啟用 Lua 相容模式"
+
+# System Log / Kernel Log & Core UI Completions (Taiwan用語)
+msgid "Scroll to head"
+msgstr "捲動至最頂"
+
+msgid "Scroll to tail"
+msgstr "捲動至最底"
+
+msgid "Password Policy"
+msgstr "密碼原則"
+
+msgid "Repo Public Keys"
+msgstr "套件庫公鑰"
+
+msgid "HTTP(S) Access"
+msgstr "HTTP(S) 存取"
+
+msgid "SSH Access"
+msgstr "SSH 存取"
+
+msgid "Switch/VLAN config"
+msgstr "交換器 / VLAN 設定"
+
+msgid "Plugins"
+msgstr "外掛程式"
+
+msgid "Services"
+msgstr "服務"
+
+msgid "Custom Rules"
+msgstr "自訂規則"
+
+msgid "DHCP"
+msgstr "DHCP"
+
+msgid "DNS"
+msgstr "DNS"
+
+msgid "VPN"
+msgstr "VPN"
+
+msgid "Start"
+msgstr "啟動"
+
+msgid "Reload"
+msgstr "重新載入"
+
+msgid "Kill"
+msgstr "強制終止"
+
+msgid "Free"
+msgstr "可用"
+
+msgid "DHCPv6 Leases"
+msgstr "DHCPv6 租約"
+
+msgid "Add new interface..."
+msgstr "新增介面…"
+
+msgid "Add new interface…"
+msgstr "新增介面…"
+
+msgid "Download and install package:"
+msgstr "下載並安裝套件："

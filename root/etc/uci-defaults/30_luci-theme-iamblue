@@ -1,0 +1,13 @@
+#!/bin/sh
+
+if [ "$PKG_UPGRADE" != 1 ]; then
+	uci -q batch <<-EOF >/dev/null
+		set luci.themes.IAmBlue=/luci-static/iamblue
+		set luci.languages.en='English'
+		set luci.languages.zh_tw='繁體中文 (台灣)'
+		set luci.languages.ja='日本語'
+		commit luci
+EOF
+fi
+
+exit 0
