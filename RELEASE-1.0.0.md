@@ -49,5 +49,5 @@ Theme code and templates are licensed under the [GNU Lesser General Public Licen
 ## SHA-256
 
 ```text
-3b17e48fd9ae34c80c8a001fa0ceb558cb8b796f5b54fd37dcde8ca4b4d93d60  luci-theme-cleanblue-1.0.0.tar.gz
+79f2820af29b2db41d6f701775d815ff0735def7a3248e48af5efee531d8946b  luci-theme-cleanblue-1.0.0.tar.gz
 ```

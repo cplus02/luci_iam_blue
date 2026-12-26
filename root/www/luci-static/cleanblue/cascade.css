@@ -713,7 +713,7 @@ header [data-indicator="uci-changes"][data-style="active"] {
 	right: 1.75rem;
 	top: 50%;
 	transform: translateY(-50%);
-	content: "OpenWRT";
+	content: "OpenWrt";
 	font-family: var(--font-mono);
 	font-size: clamp(3.6rem, 6vw, 5.4rem);
 	font-weight: 800;
@@ -3170,7 +3170,7 @@ body.blank-page {
 }
 
 .cb-login-header::after {
-	content: "OpenWRT";
+	content: "OpenWrt";
 	position: absolute;
 	left: 50%;
 	bottom: -1.75rem;
