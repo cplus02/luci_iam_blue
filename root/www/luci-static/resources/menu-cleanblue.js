@@ -47,6 +47,7 @@ return baseclass.extend({
 			this.enhanceDescriptions();
 			this.enhanceWirelessTree();
 			this.enhanceRowActions();
+			this.enhanceSyslog();
 			const view = document.querySelector('#view');
 			if (!view) return;
 			// Wait until LuCI finishes replacing the initial loading spinner
@@ -373,6 +374,97 @@ return baseclass.extend({
 			wrap.appendChild(menu);
 			container.appendChild(wrap);
 		});
+	},
+
+	enhanceSyslog() {
+		const wrap = document.querySelector('#content_syslog');
+		const ta = document.querySelector('#syslog');
+		if (!wrap || !ta)
+			return;
+
+		const sizeLogBox = () => {
+			if (!ta.isConnected) return;
+			const rect = ta.getBoundingClientRect();
+			const card = ta.closest('.cbi-section, #content_syslog');
+			const cardPadBottom = card ? (parseFloat(getComputedStyle(card).paddingBottom) || 0) : 0;
+			const footer = document.querySelector('footer.cb-footer');
+			const footerH = footer ? footer.getBoundingClientRect().height : 50;
+			const avail = Math.max(220, Math.floor(window.innerHeight - rect.top - footerH - cardPadBottom - 18));
+			const nextH = avail + 'px';
+			if (ta.style.height !== nextH) {
+				ta.style.height = nextH;
+			}
+		};
+
+		if (wrap.dataset.cbSyslogInit !== '1') {
+			wrap.dataset.cbSyslogInit = '1';
+			document.body.classList.add('cb-log-view');
+
+			const downBtn = wrap.querySelector('#scrollDownButton');
+			const upBtn = wrap.querySelector('#scrollUpButton');
+			const downParent = downBtn ? downBtn.parentElement : null;
+			const upParent = upBtn ? upBtn.parentElement : null;
+
+			// Collect all existing filter rows before the textarea into a compact toolbar
+			const filterRows = Array.from(wrap.children).filter((el) =>
+				el.tagName === 'DIV' &&
+				!el.classList.contains('cbi-section-descr') &&
+				el !== downParent &&
+				el !== upParent
+			);
+
+			const toolbar = document.createElement('div');
+			toolbar.className = 'cb-syslog-toolbar';
+
+			const filters = document.createElement('div');
+			filters.className = 'cb-syslog-filters';
+			filterRows.forEach((row) => {
+				row.classList.add('cb-syslog-filter-group');
+				filters.appendChild(row);
+			});
+			toolbar.appendChild(filters);
+
+			if (downBtn || upBtn) {
+				const actions = document.createElement('div');
+				actions.className = 'cb-syslog-actions';
+
+				const wireScroll = (btn, toBottom, iconPath) => {
+					if (!btn) return;
+					const label = (btn.textContent || '').trim();
+					btn.innerHTML = `<svg viewBox="0 0 384 512" fill="currentColor" aria-hidden="true"><path d="${iconPath}"/></svg><span></span>`;
+					btn.querySelector('span').textContent = label;
+					btn.addEventListener('click', (ev) => {
+						ev.preventDefault();
+						ev.stopPropagation();
+						ev.stopImmediatePropagation();
+						ta.scrollTop = toBottom ? ta.scrollHeight : 0;
+					}, true);
+				};
+
+				// Font Awesome 6.7.2 Solid arrow-up / arrow-down
+				const faUp = 'M214.6 41.4c-12.5-12.5-32.8-12.5-45.3 0l-160 160c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0L160 141.2 160 448c0 17.7 14.3 32 32 32s32-14.3 32-32l0-306.7L329.4 246.6c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3l-160-160z';
+				const faDown = 'M169.4 470.6c12.5 12.5 32.8 12.5 45.3 0l160-160c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L224 370.8 224 64c0-17.7-14.3-32-32-32s-32 14.3-32 32l0 306.7L54.6 265.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l160 160z';
+
+				if (upBtn) {
+					wireScroll(upBtn, false, faUp);
+					actions.appendChild(upBtn);
+				}
+				if (downBtn) {
+					wireScroll(downBtn, true, faDown);
+					actions.appendChild(downBtn);
+				}
+				toolbar.appendChild(actions);
+
+				if (downParent && downParent !== wrap && !downParent.children.length) downParent.remove();
+				if (upParent && upParent !== wrap && !upParent.children.length) upParent.remove();
+			}
+
+			ta.parentNode.insertBefore(toolbar, ta);
+			window.addEventListener('resize', sizeLogBox, { passive: true });
+		}
+
+		sizeLogBox();
+		requestAnimationFrame(sizeLogBox);
 	},
 
 	renderTabMenu(tree, url, level) {

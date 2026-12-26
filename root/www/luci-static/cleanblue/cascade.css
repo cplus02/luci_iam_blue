@@ -1916,14 +1916,60 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	margin: 0;
 }
 
-/* System Log (#content_syslog) — strict vertical & horizontal filter alignment */
-#content_syslog > div:not(.cbi-section-descr) {
+/* System Log (#content_syslog) — compact single-row toolbar, top Head/Tail actions, viewport-locked log pane */
+#content_syslog > .cbi-section-descr:empty {
+	display: none;
+}
+
+#content_syslog .cb-syslog-toolbar {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.45rem 0.6rem;
+	justify-content: space-between;
+	gap: 0.45rem 0.75rem;
 	margin: 0 0 0.65rem !important;
 	padding: 0 !important;
+}
+
+#content_syslog .cb-syslog-filters {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.75rem;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+#content_syslog .cb-syslog-filter-group {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem 0.45rem;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+#content_syslog .cb-syslog-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	margin: 0 0 0 auto !important;
+	padding: 0 !important;
+	flex-shrink: 0;
+}
+
+#content_syslog .cb-syslog-actions button svg {
+	width: 11px;
+	height: 11px;
+	flex-shrink: 0;
+}
+
+body.cb-log-view #maincontent {
+	padding-bottom: calc(var(--footer-height) + 0.75rem);
+}
+
+body.cb-log-view #content_syslog {
+	margin-bottom: 0;
 }
 
 #content_syslog label {
@@ -1931,7 +1977,7 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	align-items: center;
 	min-height: 32px;
 	margin: 0 !important;
-	font-size: 0.84rem;
+	font-size: 0.82rem;
 	font-weight: 500;
 	color: var(--tr-text-primary);
 	line-height: 1;
@@ -1946,10 +1992,10 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 #content_syslog select,
 #content_syslog input:not([type="checkbox"]):not([type="button"]) {
 	width: auto;
-	min-width: 145px;
-	max-width: 220px;
+	min-width: 110px;
+	max-width: 165px;
 	height: 32px;
-	margin: 0 0.55rem 0 0 !important;
+	margin: 0 0.25rem 0 0 !important;
 }
 
 #content_syslog button,
@@ -2948,8 +2994,13 @@ body.modal-overlay-active #modal_overlay {
  * System Log (#syslog), Filebrowser, Tooltips & Spinner
  * ========================================================================= */
 #syslog {
+	display: block;
 	width: 100%;
-	min-height: 62vh;
+	height: calc(100vh - 300px);
+	min-height: 280px;
+	margin: 0;
+	overflow: auto;
+	resize: none;
 	font-family: var(--font-mono);
 	font-size: 0.8rem;
 	line-height: 1.5;
