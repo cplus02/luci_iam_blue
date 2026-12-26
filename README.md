@@ -1,78 +1,58 @@
 # Clean Blue — OpenWrt LuCI Theme (`luci-theme-cleanblue`)
 
-A crisp, bright, high-legibility OpenWrt LuCI theme designed for everyday router administration, with full compatibility across all standard LuCI pages and ucode templates.
+[繁體中文](#繁體中文) · [日本語](#日本語) · [English](#english) · [Screenshots](#screenshots) · [1.0.0 Release Notes](RELEASE-1.0.0.md) · [AI Agent Guide](docs/AGENT-GUIDE.md)
 
-[1.0.0 Release Notes｜繁體中文・日本語・English](RELEASE-1.0.0.md)
+---
 
 ## Screenshots
 
 ### Status Overview Dashboard
-Equal 5-column live metric strip (`CPU`, `RAM`, `WAN`, `LAN`, `Wi-Fi`), conditional hardware-offload pills, and jitter-free `tabular-nums` updates.
-
 ![Status Overview Dashboard](docs/screenshots/overview.png)
 
 ### Wireless Tree & Jitter-Free Associated Stations
-Collapsible `radio0` / `radio1` → SSID tree hierarchy with branch connectors, consolidated `⋯` row actions, and fixed-width single-line RX/TX rates that never shift on 5-second refreshes.
-
 ![Wireless Overview and Associated Stations](docs/screenshots/wireless.png)
 
 ### Interfaces & Consolidated Row Actions (`⋯`)
-Pure-CSS custom vector icons for Ethernet, Switch, Bridge, and Wi-Fi devices, tidy `⋯` overflow menus separating destructive actions, and a restrained 4-role button palette.
-
 ![Network Interfaces with Action Menu](docs/screenshots/interfaces.png)
 
 ### Clean Form Alignment & Inline Help Tips (`?`)
-Unified 32px form control alignment, side-by-side action groups, and hover/click `?` popovers that keep verbose descriptions out of the way until needed.
-
 ![System Properties with Help Tip Popover](docs/screenshots/system-tips.png)
 
 ### Login Screen
-Focused blue-gradient login card with `OpenWRT` watermark and zero background script clutter.
-
 ![Login Screen](docs/screenshots/login.png)
 
-## Features
+---
 
-- **Clean Blue Visual System**: Light canvas (`#f8f9fa`), crisp white cards (`#ffffff`), restrained 4-role button palette (Clean Blue primary, Neutral secondary, Amber caution, Red danger), fixed 64px top bar with hover + click dropdown navigation, and sticky page titles & tab strips.
-- **Universal Overview Dashboard** (`05_cleanblue_overview.js`):
-  - Gradient hero banner with hostname, OpenWrt release info, and conditional hardware-offload badges (`PPE HW Offload`, `WED HW Offload`, `HW Offload`, `SW Offload`, `NSS Wi-Fi` — only shown when actually active).
-  - Equal-width 5-column live metric strip (`CPU`, `RAM`, `WAN`, `LAN`, `Wi-Fi`; auto-collapses to 4 columns on wired-only routers) with jitter-free `tabular-nums` polling, WAN protocol + live RX/TX throughput + total traffic, and Wi-Fi band client counts & channels.
-- **Conditional Hardware Acceleration & Sensors Card** (`15_cleanblue_hardware.js`):
-  - Automatically displays PPE/NSS offload flows, thermal sensors, and PWM fan telemetry when available on the device, and stays hidden on devices without extra telemetry.
-- **Organized Management UX**:
-  - **Collapsible Wireless Radio → SSID tree**: Expand/collapse SSIDs under each radio with visual tree connectors and SSID count badges (`sessionStorage`-persisted).
-  - **Consolidated Row Actions (`⋯`)**: Rows with 3+ action buttons (`Wireless`, `Interfaces`, `Startup`, `Processes`, `Firewall`, etc.) keep the primary action visible and tuck secondary & destructive actions into a tidy overflow menu.
-  - **Inline Help Tips (`?`)**: Compact hover/click popovers beside field labels replace verbose multi-line descriptions to keep forms scannable and aligned.
-  - **Jitter-Free Associated Stations**: Fixed desktop column widths, single-line RX/TX rates, and `tabular-nums` prevent table jumping on 5-second status refreshes.
-  - **Font Awesome Free Vector Icons**: Unified Font Awesome 6 Free Solid SVG icons for Ethernet, Switch, Bridge, Ports, VLAN, Tunnel, WireGuard, Wi-Fi, Signal Strength, and UI controls — bundled locally for 100% offline use without modifying OpenWrt's built-in `/www/luci-static/resources/icons/`.
+## 繁體中文
 
-## Requirements
+一款明亮、清晰、高可讀性的 OpenWrt LuCI 主題，專為日常路由器管理設計，完整相容 OpenWrt LuCI ucode 模板與所有標準設定頁面。
 
-- OpenWrt with **LuCI ucode templates** (`luci-base` / OpenWrt 23.05+, 24.10+, or snapshot/main).
+- **Clean Blue 亮色視覺系統**：淺灰畫布（`#f8f9fa`）、潔白卡片（`#ffffff`）、精簡 4 色語意按鈕（主色藍、中性灰、注意黃、危險紅）、固定式 64px 頂部導覽列（支援滑鼠懸停與點擊展開）與置頂頁面標題／分頁列。
+- **通用首頁概覽（`05_cleanblue_overview.js`）**：漸層橫幅搭配條件式硬體卸載膠囊，以及等寬 5 欄即時指標條（CPU、RAM、WAN 協定／即時速率／總流量、LAN 裝置與連線數、Wi-Fi 連線數與頻道；無無線晶片時自動改為 4 欄），採用 `tabular-nums` 防止數值跳動。
+- **條件式硬體加速與感測器卡片（`15_cleanblue_hardware.js`）**：於支援裝置自動顯示 PPE／NSS 硬體卸載、溫度與 PWM 風扇轉速；一般無感測器裝置則自動隱藏。
+- **整理良好的管理體驗**：
+  - `Network › Wireless` 支援 Radio → SSID 樹狀展開／收合與導線縮排（記憶於 `sessionStorage`）。
+  - 全站多按鈕表格自動收納至 `⋯` 選單，並將危險操作以分隔線區隔。
+  - 表單欄位說明改為不佔行距的 `?` 懸停／點擊氣泡。
+  - `Associated Stations` 鎖定桌機欄寬與單行 RX／TX 速率，每 5 秒輪詢更新零位移。
+  - 全面採用內建離線版 **Font Awesome 6 Free** 向量圖示，不修改 OpenWrt 原廠圖示檔案。
+- **給 AI Agent 維護與客製**：請參閱 [AI Agent 實作與維護指南（`docs/AGENT-GUIDE.md`）](docs/AGENT-GUIDE.md)，內含 DOM 限制、設計規範、部署與驗證清單，讓 AI Agent 可直接接手擴充或移植。
 
-## Quick Install (via SSH)
+### 快速安裝（SSH）
 
-No `scp`/`sftp-server` required on the router — streams directly over SSH `tar`:
+不需路由器安裝 `scp`／`sftp-server`，直接透過 SSH `tar` 串流部署（預設 `192.168.1.1`，可透過參數或環境變數指定路由器 IP）：
 
 ```bash
-ROUTER_HOST=192.168.1.1 ./deploy.sh
+./deploy.sh 192.168.1.1
+# 指定 SSH 金鑰或自訂 IP：
+SSH_KEY=~/.ssh/id_ed25519 ./deploy.sh 10.0.0.1
+# 僅安裝但不立即切換主題：
+ACTIVATE=0 ./deploy.sh 192.168.1.1
 ```
 
-With a custom SSH key or non-default router IP:
+### 從 Release 壓縮檔安裝
 
-```bash
-ROUTER_HOST=10.0.0.1 SSH_KEY=~/.ssh/id_ed25519 ./deploy.sh
-```
-
-Install without switching the active theme immediately:
-
-```bash
-ROUTER_HOST=192.168.1.1 ACTIVATE=0 ./deploy.sh
-```
-
-## Install from Release Tarball (on the router)
-
-Download `luci-theme-cleanblue-1.0.0.tar.gz` and `SHA256SUMS` from [Releases](https://github.com/cplus02/luci_clean_blue/releases), verify the checksum, copy the tarball to the router, and run:
+至 [Releases](https://github.com/cplus02/luci_clean_blue/releases) 下載 `luci-theme-cleanblue-1.0.0.tar.gz` 與 `SHA256SUMS`，驗證雜湊後上傳至路由器執行：
 
 ```sh
 tar -xzf luci-theme-cleanblue-1.0.0.tar.gz -C /
@@ -84,20 +64,106 @@ rm -f /tmp/luci-indexcache* /tmp/luci-modulecache/*
 /etc/init.d/uhttpd reload
 ```
 
-## Build as an OpenWrt Package
+### 解除安裝／還原 Bootstrap
 
-Place this repository into `package/luci-theme-cleanblue` (or a custom feed) inside an OpenWrt buildroot, select `LuCI -> Themes -> luci-theme-cleanblue` in `make menuconfig`, and build:
+```bash
+./uninstall.sh 192.168.1.1
+```
+
+---
+
+## 日本語
+
+日常のルーター管理を見やすく快適にする、明るく視認性の高い OpenWrt LuCI テーマです。標準の LuCI ucode テンプレートおよび全設定ページと高い互換性を備えています。
+
+- **Clean Blue ライトデザイン**：明るい背景（`#f8f9fa`）と白いカード（`#ffffff`）、4 色の役割に抑えたボタン配色（プライマリ青・ニュートラル灰・注意黄・危険赤）、ホバー・クリック両対応の固定 64px ヘッダー、スクロール追従のタイトル＆タブバーを採用。
+- **汎用ステータス概要（`05_cleanblue_overview.js`）**：条件付きハードウェアオフロードバッジを備えたバナーと、均等 5 カラムのライブ指標バー（CPU・RAM・WAN プロトコル／リアルタイム速度／合計通信量・LAN・Wi-Fi、有線専用機は自動的に 4 カラム）を `tabular-nums` で揺れなく表示。
+- **ハードウェア加速＆センサーカード（`15_cleanblue_hardware.js`）**：対応機器では PPE／NSS オフロード、温度センサー、PWM ファン回転数を自動表示し、非対応機では非表示になります。
+- **整理された管理 UX**：
+  - `Network › Wireless` の Radio → SSID 折りたたみツリー表示（開閉状態を `sessionStorage` に保持）。
+  - 3 つ以上ボタンが並ぶテーブル行を自動集約する `⋯` オーバーフローメニュー。
+  - フォーム項目横のインライン `?` ヘルプチップで説明文をすっきり収納。
+  - `Associated Stations` のデスクトップ列幅と 1 行表示を固定し、5 秒ごとの更新でもレイアウト崩れなし。
+  - オフライン動作する **Font Awesome 6 Free** ベクターアイコンを標準アイコン未変更のまま適用。
+- **AI エージェント向けガイド**：テーマの保守・カスタマイズ・検証手順をまとめた [AI Agent Guide（`docs/AGENT-GUIDE.md`）](docs/AGENT-GUIDE.md) を参照してください。
+
+### クイックインストール（SSH）
+
+ルーター側に `scp`／`sftp-server` は不要です（既定 `192.168.1.1`、引数または `ROUTER_HOST` で変更可能）：
+
+```bash
+./deploy.sh 192.168.1.1
+# SSH 鍵や任意の IP を指定する場合：
+SSH_KEY=~/.ssh/id_ed25519 ./deploy.sh 10.0.0.1
+# インストールのみ行い、テーマ切替は後で行う場合：
+ACTIVATE=0 ./deploy.sh 192.168.1.1
+```
+
+### リリースアーカイブからのインストール
+
+[Releases](https://github.com/cplus02/luci_clean_blue/releases) から `luci-theme-cleanblue-1.0.0.tar.gz` と `SHA256SUMS` をダウンロードして検証後、ルーター上で実行します：
+
+```sh
+tar -xzf luci-theme-cleanblue-1.0.0.tar.gz -C /
+uci set luci.themes.CleanBlue='/luci-static/cleanblue'
+uci set luci.main.mediaurlbase='/luci-static/cleanblue'
+uci commit luci
+rm -f /tmp/luci-indexcache* /tmp/luci-modulecache/*
+/etc/init.d/rpcd reload
+/etc/init.d/uhttpd reload
+```
+
+### アンインストール／Bootstrap へ戻す
+
+```bash
+./uninstall.sh 192.168.1.1
+```
+
+---
+
+## English
+
+A crisp, bright, high-legibility OpenWrt LuCI theme designed for everyday router administration, with full compatibility across all standard LuCI pages and ucode templates.
+
+- **Clean Blue Visual System**: Light canvas (`#f8f9fa`), crisp white cards (`#ffffff`), restrained 4-role button palette (Clean Blue primary, Neutral secondary, Amber caution, Red danger), fixed 64px top bar with hover + click dropdown navigation, and sticky page titles & tab strips.
+- **Universal Overview Dashboard (`05_cleanblue_overview.js`)**: Gradient hero banner with conditional hardware-offload badges and an equal 5-column live metric strip (`CPU`, `RAM`, `WAN` protocol / live throughput / total traffic, `LAN` devices & connections, `Wi-Fi` clients & channels; auto-collapses to 4 columns on wired-only routers) with jitter-free `tabular-nums` polling.
+- **Conditional Hardware Acceleration & Sensors Card (`15_cleanblue_hardware.js`)**: Automatically displays PPE/NSS offload flows, thermal sensors, and PWM fan telemetry when present on the router, and stays hidden on devices without extra telemetry.
+- **Organized Management UX**:
+  - **Collapsible Wireless Radio → SSID tree** with visual branch connectors and SSID count badges (`sessionStorage`-persisted).
+  - **Consolidated Row Actions (`⋯`)**: Tables with 3+ action buttons keep the primary action visible and tuck secondary & destructive actions into a tidy overflow menu.
+  - **Inline Help Tips (`?`)**: Compact hover/click popovers beside field labels keep forms scannable and aligned.
+  - **Jitter-Free Associated Stations**: Fixed desktop column widths and single-line RX/TX rates prevent table shifting across 5-second refreshes.
+  - **Offline Font Awesome 6 Free Vector Icons**: Unified Font Awesome 6 Free Solid SVGs for interfaces, signal indicators, and UI controls, bundled locally for 100% offline use without touching stock OpenWrt icons.
+- **For AI Agents**: See the complete [AI Agent Implementation & Maintenance Guide (`docs/AGENT-GUIDE.md`)](docs/AGENT-GUIDE.md) covering LuCI ucode/DOM invariants, design rules, deployment, automated headless browser verification, and the release workflow.
+
+### Requirements
+
+- OpenWrt with **LuCI ucode templates** (`luci-base` / OpenWrt 23.05+, 24.10+, or snapshot/main).
+
+### Quick Install (via SSH)
+
+No `scp`/`sftp-server` required on the router — streams directly over SSH `tar` (defaults to `192.168.1.1`, override via argument or `ROUTER_HOST`):
+
+```bash
+./deploy.sh 192.168.1.1
+# Custom SSH key or router IP:
+SSH_KEY=~/.ssh/id_ed25519 ./deploy.sh 10.0.0.1
+# Install without activating immediately:
+ACTIVATE=0 ./deploy.sh 192.168.1.1
+```
+
+### Build as an OpenWrt Package
+
+Place this repository into `package/luci-theme-cleanblue` inside an OpenWrt buildroot, select `LuCI -> Themes -> luci-theme-cleanblue` in `make menuconfig`, and run:
 
 ```bash
 make package/luci-theme-cleanblue/compile V=s
 ```
 
-## Uninstall / Rollback to Bootstrap
-
-From your workstation:
+### Uninstall / Rollback to Bootstrap
 
 ```bash
-ROUTER_HOST=192.168.1.1 ./uninstall.sh
+./uninstall.sh 192.168.1.1
 ```
 
 Or switch back directly on the router at any time:
@@ -107,6 +173,8 @@ uci set luci.main.mediaurlbase='/luci-static/bootstrap'
 uci commit luci
 /etc/init.d/uhttpd reload
 ```
+
+---
 
 ## License
 
