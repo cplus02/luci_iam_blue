@@ -58,5 +58,5 @@ Theme code and templates are licensed under the [GNU Lesser General Public Licen
 ## SHA-256
 
 ```text
-43994c89a92ec8c66049a7fb5aa909b8562c0923ce760c54c1bec1680e6548c9  luci-theme-iamblue-1.0.0.tar.gz
+b704b352908791342db109c1abd2e56d15e50bb50b52e23dedf4613f21a21dab  luci-theme-iamblue-1.0.0.tar.gz
 ```

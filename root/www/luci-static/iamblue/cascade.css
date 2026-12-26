@@ -2635,8 +2635,160 @@ input[type="radio"] {
 
 #cbi-network-interface .ifacebox { min-width: 146px; }
 #cbi-network-interface .ifacebox-body { white-space: nowrap; }
-#cbi-network-interface .ifacebox img { width: 22px !important; height: 22px !important; padding-left: 22px !important; margin: 0 2px; vertical-align: middle; }
+#cbi-network-interface .ifacebox img { width: 20px !important; height: 20px !important; padding-left: 20px !important; margin: 0 2px; vertical-align: middle; }
 #cbi-network-interface .table .td { font-variant-numeric: tabular-nums; }
+#cbi-network-interface .table .td[data-name="_ifacebox"] { width: 172px; vertical-align: middle; }
+#cbi-network-interface .table .td[data-name="_ifacestat"] { vertical-align: middle; padding: 0.7rem 0.9rem; }
+
+/* Structured Network -> Interfaces status card */
+.ib-ifc-card {
+	display: flex;
+	flex-direction: column;
+	gap: 0.55rem;
+}
+
+.ib-ifc-top {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.45rem 0.75rem;
+}
+
+.ib-ifc-addrs {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0.35rem 0.7rem;
+	min-width: 0;
+}
+
+.ib-ifc-ip {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.ib-ifc-ip.is-v4 {
+	font-size: 0.92rem;
+	font-weight: 700;
+	color: var(--tr-ink-active);
+}
+
+.ib-ifc-ip.is-v6 {
+	font-size: 0.78rem;
+	font-weight: 500;
+	color: var(--tr-text-secondary);
+	padding: 0.08rem 0.42rem;
+	border-radius: 4px;
+	background: var(--tr-bg-light);
+	border: 1px solid var(--tr-border-light);
+}
+
+.ib-ifc-muted-state {
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: var(--tr-text-muted);
+}
+
+.ib-ifc-pills {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.35rem;
+}
+
+.ib-ifc-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.32rem;
+	padding: 0.14rem 0.52rem;
+	border-radius: 999px;
+	border: 1px solid var(--tr-border-light);
+	background: var(--tr-bg-light);
+	color: var(--tr-text-secondary);
+	font-size: 0.73rem;
+	font-weight: 600;
+	white-space: nowrap;
+}
+
+.ib-ifc-pill.is-up {
+	background: var(--color-success-light);
+	border-color: var(--btn-success-border);
+	color: var(--color-success-dark);
+}
+
+.ib-ifc-pill.is-down,
+.ib-ifc-pill.is-warn {
+	background: var(--btn-warning-bg);
+	border-color: var(--btn-warning-border);
+	color: var(--btn-warning-color);
+}
+
+.ib-ifc-pill.is-err {
+	background: var(--btn-danger-bg);
+	border-color: var(--btn-danger-border);
+	color: var(--btn-danger-color);
+}
+
+.ib-ifc-dot {
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: currentColor;
+}
+
+.ib-ifc-grid {
+	display: grid;
+	grid-template-columns: 108px 158px minmax(175px, 1fr) minmax(175px, 1fr);
+	gap: 0.35rem 1rem;
+	padding-top: 0.48rem;
+	border-top: 1px solid var(--tr-border-light);
+}
+
+.ib-ifc-cell {
+	display: flex;
+	flex-direction: column;
+	gap: 0.12rem;
+	min-width: 0;
+}
+
+.ib-ifc-label {
+	font-size: 0.69rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.03em;
+	color: var(--tr-text-muted);
+	line-height: 1.2;
+}
+
+.ib-ifc-val {
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	font-size: 0.8rem;
+	font-weight: 600;
+	color: var(--tr-text-primary);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.ib-ifc-sub {
+	font-family: var(--font-sans);
+	font-size: 0.73rem;
+	font-weight: 400;
+	color: var(--tr-text-muted);
+}
+
+.ib-ifc-foot {
+	font-size: 0.78rem;
+}
+
+@media screen and (max-width: 1120px) {
+	.ib-ifc-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
 
 /* Font Awesome 6 Free Solid vector icon overrides (pure CSS, leaves OpenWrt core icons untouched) */
 img[src*="/icons/ethernet.svg"],

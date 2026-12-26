@@ -50,6 +50,7 @@ return baseclass.extend({
 		const reconcile = () => {
 			this.enhanceDescriptions();
 			this.enhanceWirelessTree();
+			this.enhanceInterfaces();
 			this.enhanceRowActions();
 			this.padTableHeaders();
 			this.enhanceSyslog();
@@ -254,6 +255,198 @@ return baseclass.extend({
 			}
 
 			applyState(!!collapsedMap[radioId]);
+		});
+	},
+
+	enhanceInterfaces() {
+		if (document.body.getAttribute('data-page') !== 'admin-network-network')
+			return;
+
+		const norm = (s) => (s || '').replace(/[:：\s]+$/g, '').trim().toLowerCase();
+		const isKey = (label, enKey) => {
+			const n = norm(label);
+			return n === norm(enKey) || n === norm(_(enKey));
+		};
+
+		document.querySelectorAll('#cbi-network-interface [id$="-ifc-description"]').forEach((box) => {
+			// Skip if already formatted or mid-action (e.g. shutting down / empty)
+			if (box.querySelector(':scope > .ib-ifc-card') || box.hasAttribute('disconnect'))
+				return;
+
+			const strongs = Array.from(box.querySelectorAll('strong'));
+			if (!strongs.length)
+				return;
+
+			// Preserve any interactive links (e.g. "Interface has N pending changes")
+			const extraLinks = Array.from(box.querySelectorAll('a')).map((a) => a.cloneNode(true));
+
+			const data = {
+				protocol: '',
+				carrier: '',
+				uptime: '',
+				mac: '',
+				rx: '',
+				tx: '',
+				ipv4: [],
+				ipv6: [],
+				ipv6pd: [],
+				info: [],
+				errors: [],
+				other: []
+			};
+
+			// Parse LuCI L.itemlist output: <strong>Label:</strong> text/nodes
+			strongs.forEach((st) => {
+				const label = (st.textContent || '').trim();
+				let val = '';
+				let node = st.nextSibling;
+				while (node && node.tagName !== 'STRONG' && node.tagName !== 'BR') {
+					if (node.nodeType === 3) {
+						val += node.nodeValue;
+					} else if (node.nodeType === 1 && !node.querySelector('strong')) {
+						val += node.textContent;
+					} else {
+						break;
+					}
+					node = node.nextSibling;
+				}
+				val = val.replace(/\s+/g, ' ').trim();
+				if (!val) return;
+
+				if (isKey(label, 'Protocol')) data.protocol = val;
+				else if (isKey(label, 'Carrier')) data.carrier = val;
+				else if (isKey(label, 'Uptime')) data.uptime = val;
+				else if (isKey(label, 'MAC')) data.mac = val;
+				else if (isKey(label, 'RX')) data.rx = val;
+				else if (isKey(label, 'TX')) data.tx = val;
+				else if (isKey(label, 'IPv4')) data.ipv4.push(val);
+				else if (isKey(label, 'IPv6')) data.ipv6.push(val);
+				else if (isKey(label, 'IPv6-PD')) data.ipv6pd.push(val);
+				else if (isKey(label, 'Information')) data.info.push(val);
+				else if (isKey(label, 'Error')) data.errors.push(val);
+				else data.other.push([label.replace(/[:：]\s*$/, ''), val]);
+			});
+
+			const splitTraffic = (raw) => {
+				if (!raw) return { main: '—', sub: '' };
+				const m = raw.match(/^(.+?)\s*(\(.+\))$/);
+				return m ? { main: m[1].trim(), sub: m[2].trim() } : { main: raw, sub: '' };
+			};
+
+			const card = document.createElement('div');
+			card.className = 'ib-ifc-card';
+
+			// 1. Top row: Primary IP addresses + Protocol & State pills
+			const top = document.createElement('div');
+			top.className = 'ib-ifc-top';
+
+			const addrWrap = document.createElement('div');
+			addrWrap.className = 'ib-ifc-addrs';
+			if (data.ipv4.length || data.ipv6.length || data.ipv6pd.length) {
+				data.ipv4.forEach((ip) => {
+					const el = document.createElement('span');
+					el.className = 'ib-ifc-ip is-v4';
+					el.textContent = ip;
+					addrWrap.appendChild(el);
+				});
+				data.ipv6.forEach((ip) => {
+					const el = document.createElement('span');
+					el.className = 'ib-ifc-ip is-v6';
+					el.textContent = ip;
+					addrWrap.appendChild(el);
+				});
+				data.ipv6pd.forEach((pd) => {
+					const el = document.createElement('span');
+					el.className = 'ib-ifc-ip is-v6';
+					el.textContent = 'PD ' + pd;
+					addrWrap.appendChild(el);
+				});
+			} else if (data.info.length) {
+				const el = document.createElement('span');
+				el.className = 'ib-ifc-muted-state';
+				el.textContent = data.info[0];
+				addrWrap.appendChild(el);
+				data.info.shift();
+			} else {
+				const el = document.createElement('span');
+				el.className = 'ib-ifc-muted-state';
+				el.textContent = '—';
+				addrWrap.appendChild(el);
+			}
+			top.appendChild(addrWrap);
+
+			const pills = document.createElement('div');
+			pills.className = 'ib-ifc-pills';
+			if (data.protocol) {
+				const p = document.createElement('span');
+				p.className = 'ib-ifc-pill';
+				p.textContent = data.protocol;
+				pills.appendChild(p);
+			}
+			if (data.carrier) {
+				const isUp = norm(data.carrier) === norm('Present') || norm(data.carrier) === norm(_('Present'));
+				const p = document.createElement('span');
+				p.className = 'ib-ifc-pill ' + (isUp ? 'is-up' : 'is-down');
+				p.innerHTML = `<span class="ib-ifc-dot"></span><span></span>`;
+				p.querySelector('span:last-child').textContent = _('Carrier') + ': ' + data.carrier;
+				pills.appendChild(p);
+			}
+			data.info.forEach((msg) => {
+				const p = document.createElement('span');
+				p.className = 'ib-ifc-pill is-warn';
+				p.textContent = msg;
+				pills.appendChild(p);
+			});
+			data.errors.forEach((err) => {
+				const p = document.createElement('span');
+				p.className = 'ib-ifc-pill is-err';
+				p.textContent = err;
+				pills.appendChild(p);
+			});
+			top.appendChild(pills);
+			card.appendChild(top);
+
+			// 2. Bottom structured 4-column aligned metric strip
+			const grid = document.createElement('div');
+			grid.className = 'ib-ifc-grid';
+			const rx = splitTraffic(data.rx);
+			const tx = splitTraffic(data.tx);
+
+			const makeCell = (lbl, mainVal, subVal) => {
+				const cell = document.createElement('div');
+				cell.className = 'ib-ifc-cell';
+				const l = document.createElement('span');
+				l.className = 'ib-ifc-label';
+				l.textContent = lbl;
+				const v = document.createElement('span');
+				v.className = 'ib-ifc-val';
+				v.textContent = mainVal || '—';
+				if (subVal) {
+					const s = document.createElement('small');
+					s.className = 'ib-ifc-sub';
+					s.textContent = ' ' + subVal;
+					v.appendChild(s);
+				}
+				cell.appendChild(l);
+				cell.appendChild(v);
+				return cell;
+			};
+
+			grid.appendChild(makeCell(_('Uptime'), data.uptime || '—', ''));
+			grid.appendChild(makeCell(_('MAC'), data.mac || '—', ''));
+			grid.appendChild(makeCell(_('RX'), rx.main, rx.sub));
+			grid.appendChild(makeCell(_('TX'), tx.main, tx.sub));
+			card.appendChild(grid);
+
+			if (extraLinks.length) {
+				const foot = document.createElement('div');
+				foot.className = 'ib-ifc-foot';
+				extraLinks.forEach((a) => foot.appendChild(a));
+				card.appendChild(foot);
+			}
+
+			box.textContent = '';
+			box.appendChild(card);
 		});
 	},
 
