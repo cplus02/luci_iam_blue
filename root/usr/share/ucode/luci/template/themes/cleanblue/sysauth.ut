@@ -1,0 +1,100 @@
+{%
+	const boardinfo = ubus.call('system', 'board') ?? {};
+	const hostname = striptags(boardinfo.hostname ?? 'OpenWrt');
+	const release_desc = striptags(boardinfo.release?.description ?? (version.distname + ' ' + version.distversion));
+	const login_meta = release_desc;
+
+	include('themes/' + theme + '/header', { blank_page: true });
+-%}
+<div class="cb-login-page">
+	<div class="cb-login-card">
+		<div class="cb-login-header">
+			<div class="app-product-mark" aria-hidden="true">
+				<svg class="app-product-mark-emblem" viewBox="0 0 24 24" fill="none">
+					<path d="M18.05 8.52 A7.3 7.3 0 1 1 5.95 8.52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+					<path d="M8.74 9.22 A4.7 4.7 0 0 1 15.26 9.22" stroke="currentColor" stroke-width="1.95" stroke-linecap="round"/>
+					<path d="M7.59 5.81 A8.1 8.1 0 0 1 16.41 5.81" stroke="currentColor" stroke-width="1.95" stroke-linecap="round"/>
+					<circle cx="12" cy="12.6" r="1.55" fill="currentColor"/>
+				</svg>
+			</div>
+			<h4>{{ hostname }}</h4>
+			<p>{{ login_meta }}</p>
+		</div>
+
+		<form method="post" class="cb-login-body" id="cbLoginForm">
+			{% if (auth_message): %}
+			<div class="alert-message {{ auth_plugin ? 'warning' : 'error' }}">
+				{{ auth_message }}
+			</div>
+			{% elif (fuser): %}
+			<div class="alert-message error">
+				{{ _('Invalid username and/or password! Please try again.') }}
+			</div>
+			{% endif %}
+
+			<div class="cb-login-field">
+				<label for="luci_username">{{ _('Username') }}</label>
+				<input name="luci_username" id="luci_username" type="text" autocomplete="username" value="{{ entityencode(duser ?? 'root', true) }}" required>
+			</div>
+
+			<div class="cb-login-field">
+				<label for="luci_password">{{ _('Password') }}</label>
+				<input name="luci_password" id="luci_password" type="password" autocomplete="current-password" autofocus>
+			</div>
+
+			{% if (auth_fields): %}
+				{% for (let field in auth_fields): %}
+				<div class="cb-login-field">
+					<label for="{{ entityencode(field.name, true) }}">{{ field.label }}</label>
+					<input
+						name="{{ entityencode(field.name, true) }}"
+						id="{{ entityencode(field.name, true) }}"
+						type="{{ entityencode(field.type ?? 'text', true) }}"
+						{% if (field.placeholder): %}placeholder="{{ entityencode(field.placeholder, true) }}"{% endif %}
+						{% if (field.inputmode): %}inputmode="{{ entityencode(field.inputmode, true) }}"{% endif %}
+						{% if (field.pattern): %}pattern="{{ entityencode(field.pattern, true) }}"{% endif %}
+						{% if (field.maxlength): %}maxlength="{{ entityencode(field.maxlength, true) }}"{% endif %}
+						{% if (field.autocomplete): %}autocomplete="{{ entityencode(field.autocomplete, true) }}"{% endif %}
+						{% if (field.required): %}required{% endif %}
+					>
+				</div>
+				{% endfor %}
+			{% endif %}
+
+			{% if (auth_html): %}
+			<div class="cb-login-field">{{ auth_html }}</div>
+			{% endif %}
+
+			{% if (auth_assets): %}
+				{% for (let asset in auth_assets): %}
+				<script src="{{ entityencode(asset, true) }}"></script>
+				{% endfor %}
+			{% endif %}
+
+			<button type="submit" class="btn cbi-button-apply cb-login-submit" id="cbLoginBtn">
+				{{ _('Log in') }}
+			</button>
+
+			<div class="cb-login-foot">
+				{{ _('Authorization Required') }} · LuCI
+			</div>
+		</form>
+	</div>
+</div>
+<script>
+	(function() {
+		var pwd = document.getElementById('luci_password');
+		var usr = document.getElementById('luci_username');
+		var form = document.getElementById('cbLoginForm');
+		var btn = document.getElementById('cbLoginBtn');
+		if (usr && !usr.value) usr.focus();
+		else if (pwd) pwd.focus();
+		if (form && btn) {
+			form.addEventListener('submit', function() {
+				btn.disabled = true;
+				btn.classList.add('spinning');
+			});
+		}
+	})();
+</script>
+{% include('themes/' + theme + '/footer', { blank_page: true }) %}

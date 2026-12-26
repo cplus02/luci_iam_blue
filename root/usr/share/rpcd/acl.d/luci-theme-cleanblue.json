@@ -1,0 +1,20 @@
+{
+	"luci-theme-cleanblue-telemetry": {
+		"description": "Read-only hardware thermal, fan, and offload telemetry for Clean Blue overview",
+		"read": {
+			"file": {
+				"/sys/class/thermal/thermal_zone0/temp": [ "read" ],
+				"/sys/devices/virtual/thermal/thermal_zone0/temp": [ "read" ],
+				"/sys/devices/virtual/thermal/thermal_zone2/temp": [ "read" ],
+				"/sys/devices/virtual/thermal/thermal_zone4/temp": [ "read" ],
+				"/sys/class/hwmon/hwmon*/fan1_input": [ "read" ],
+				"/sys/devices/platform/pwm-fan/hwmon/hwmon*/fan1_input": [ "read" ],
+				"/sys/devices/platform/pwm-fan/hwmon/hwmon*/pwm1": [ "read" ],
+				"/sys/kernel/debug/3a000000.ppe/flows": [ "read" ],
+				"/sys/kernel/debug/39000000.nss/flows": [ "read" ],
+				"/sys/kernel/debug/ppe0/entries": [ "read" ]
+			},
+			"uci": [ "firewall", "nss-wifi" ]
+		}
+	}
+}

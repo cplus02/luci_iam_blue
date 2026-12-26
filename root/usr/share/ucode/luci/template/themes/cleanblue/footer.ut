@@ -1,0 +1,21 @@
+		{% if (!blank_page): %}
+		</div>
+		<footer class="cb-footer">
+			<div class="cb-footer-inner">
+				<span class="cb-footer-meta">
+					Powered by
+					<a href="https://github.com/openwrt/luci" target="_blank" rel="noreferrer">{{ version.luciname }} ({{ version.luciversion }})</a>
+					<span class="cb-footer-sep">/</span>
+					<a href="{{ entityencode(version.disturl ?? 'https://openwrt.org/', true) }}" target="_blank" rel="noreferrer">{{ version.distname }} {{ version.distversion }} {{ version.distrevision }}</a>
+					{% if (lua_active): %}
+					<span class="cb-footer-sep">·</span>
+					{{ _('Lua compatibility mode active') }}
+					{% endif %}
+				</span>
+				<ul class="breadcrumb pull-right" id="modemenu" style="display:none"></ul>
+			</div>
+		</footer>
+		<script>L.require('menu-cleanblue')</script>
+		{% endif %}
+	</body>
+</html>

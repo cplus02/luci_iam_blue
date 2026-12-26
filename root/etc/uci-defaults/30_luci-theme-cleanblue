@@ -1,0 +1,10 @@
+#!/bin/sh
+
+if [ "$PKG_UPGRADE" != 1 ]; then
+	uci -q batch <<-EOF >/dev/null
+		set luci.themes.CleanBlue=/luci-static/cleanblue
+		commit luci
+EOF
+fi
+
+exit 0

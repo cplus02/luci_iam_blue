@@ -1,0 +1,568 @@
+'use strict';
+'require baseclass';
+'require ui';
+
+return baseclass.extend({
+	__init__() {
+		ui.menu.load().then((tree) => {
+			this.render(tree);
+			this.bindInteractions();
+		});
+	},
+
+	render(tree) {
+		let node = tree;
+		let url = '';
+
+		this.renderModeMenu(tree);
+
+		if (L.env.dispatchpath.length >= 3) {
+			for (let i = 0; i < 3 && node; i++) {
+				node = node.children ? node.children[L.env.dispatchpath[i]] : null;
+				url = url + (url ? '/' : '') + L.env.dispatchpath[i];
+			}
+
+			const hasTopTabs = !!(node && this.renderTabMenu(node, url).children && document.querySelector('#tabmenu ul.tabs'));
+			this.syncPageHeader(node, hasTopTabs);
+		}
+	},
+
+	syncPageHeader(pageNode, hasTopTabs) {
+		const header = document.querySelector('#cb-page-header');
+		const titleEl = header ? header.querySelector('.cb-page-title') : null;
+		const pageTitle = (pageNode && pageNode.title) ? _(pageNode.title) : '';
+
+		if (!header || !titleEl || !pageTitle)
+			return;
+
+		titleEl.textContent = pageTitle;
+
+		if (hasTopTabs) {
+			document.body.classList.add('cb-has-top-tabs');
+			header.style.display = '';
+		}
+
+		let obs = null;
+		const reconcile = () => {
+			this.enhanceDescriptions();
+			this.enhanceWirelessTree();
+			this.enhanceRowActions();
+			const view = document.querySelector('#view');
+			if (!view) return;
+			// Wait until LuCI finishes replacing the initial loading spinner
+			if (view.children.length === 1 && view.firstElementChild.classList.contains('spinning'))
+				return;
+
+			const viewH2 = document.querySelector('#maincontent > h2:not(.cb-page-title), #view h2');
+
+			if (hasTopTabs) {
+				header.style.display = '';
+				if (viewH2) {
+					const h2Text = viewH2.textContent.trim();
+					if (h2Text.toLowerCase() === pageTitle.trim().toLowerCase()) {
+						viewH2.classList.add('cb-dup-title');
+					} else {
+						viewH2.classList.remove('cb-dup-title');
+					}
+				}
+			} else {
+				// Page without #tabmenu: show unified header whenever the view lacks its own h2
+				header.style.display = viewH2 ? 'none' : '';
+			}
+
+			// Flush mutations produced by our own enhancements so observer never self-triggers
+			if (obs) obs.takeRecords();
+		};
+
+		reconcile();
+
+		if (typeof MutationObserver !== 'undefined') {
+			obs = new MutationObserver(reconcile);
+			const view = document.querySelector('#view');
+			const modalOverlay = document.querySelector('#modal_overlay');
+			if (view) obs.observe(view, { childList: true, subtree: true });
+			if (modalOverlay) obs.observe(modalOverlay, { childList: true, subtree: true });
+			// Also watch body for late-created #modal_overlay
+			if (!modalOverlay && document.body) {
+				obs.observe(document.body, { childList: true });
+			}
+		}
+	},
+
+	enhanceDescriptions() {
+		document.querySelectorAll('.cbi-value').forEach((row) => {
+			if (row.dataset.cbTipInit === '1')
+				return;
+
+			const title = row.querySelector(':scope > label.cbi-value-title, :scope > .cbi-value-title');
+			const field = row.querySelector(':scope > .cbi-value-field');
+			const desc = field ? field.querySelector(':scope > .cbi-value-description') : null;
+
+			if (!title || !desc)
+				return;
+
+			const text = (desc.textContent || '').trim();
+			if (!text) {
+				row.dataset.cbTipInit = '1';
+				return;
+			}
+
+			row.dataset.cbTipInit = '1';
+			row.classList.add('cb-has-tip');
+
+			const tipWrap = document.createElement('span');
+			tipWrap.className = 'cb-tip';
+
+			const tipBtn = document.createElement('button');
+			tipBtn.type = 'button';
+			tipBtn.className = 'cb-tip-btn';
+			tipBtn.setAttribute('aria-label', _('Help'));
+			tipBtn.setAttribute('aria-expanded', 'false');
+			tipBtn.textContent = '?';
+
+			const popover = document.createElement('div');
+			popover.className = 'cb-tip-popover';
+			popover.setAttribute('role', 'tooltip');
+			while (desc.firstChild) {
+				popover.appendChild(desc.firstChild);
+			}
+			desc.remove();
+
+			tipBtn.addEventListener('click', (ev) => {
+				ev.preventDefault();
+				ev.stopPropagation();
+				const wasOpen = tipWrap.classList.contains('open');
+				document.querySelectorAll('.cb-tip.open').forEach((el) => {
+					el.classList.remove('open');
+					const b = el.querySelector('.cb-tip-btn');
+					if (b) b.setAttribute('aria-expanded', 'false');
+				});
+				if (!wasOpen) {
+					tipWrap.classList.add('open');
+					tipBtn.setAttribute('aria-expanded', 'true');
+				}
+			});
+
+			tipWrap.appendChild(tipBtn);
+			tipWrap.appendChild(popover);
+			title.appendChild(tipWrap);
+		});
+	},
+
+	enhanceWirelessTree() {
+		if (document.body.getAttribute('data-page') !== 'admin-network-wireless')
+			return;
+
+		const table = document.querySelector('#cbi-wireless-wifi-device .table, #cbi-wireless .table, #view .cbi-section .table');
+		if (!table)
+			return;
+
+		const rows = Array.from(table.querySelectorAll(':scope > .tr.cbi-section-table-row, :scope > tbody > .tr.cbi-section-table-row'));
+		if (!rows.length)
+			return;
+
+		let collapsedMap = {};
+		try {
+			collapsedMap = JSON.parse(sessionStorage.getItem('cb.wifiCollapsed') || '{}');
+		} catch (e) {}
+
+		const saveCollapsed = () => {
+			try {
+				sessionStorage.setItem('cb.wifiCollapsed', JSON.stringify(collapsedMap));
+			} catch (e) {}
+		};
+
+		let currentRadioId = null;
+		let radioIndex = 0;
+		const childrenByRadio = {};
+		const radioRowById = {};
+
+		rows.forEach((row) => {
+			const sid = row.getAttribute('data-sid') || '';
+			const isRadio = !!row.querySelector('.cbi-button-add, img[src*="/icons/wifi.svg"], img[src*="/icons/wifi_disabled.svg"]') ||
+				/^radio\d+$/i.test(sid);
+
+			if (isRadio) {
+				currentRadioId = sid || ('radio_' + (radioIndex++));
+				childrenByRadio[currentRadioId] = [];
+				radioRowById[currentRadioId] = row;
+				row.classList.add('cb-wifi-radio');
+				row.classList.remove('cb-wifi-iface', 'cb-wifi-iface-last');
+				row.dataset.cbRadioGroup = currentRadioId;
+			} else if (currentRadioId) {
+				row.classList.add('cb-wifi-iface');
+				row.classList.remove('cb-wifi-radio', 'cb-wifi-iface-last');
+				row.dataset.cbRadioParent = currentRadioId;
+				childrenByRadio[currentRadioId].push(row);
+			}
+		});
+
+		Object.keys(childrenByRadio).forEach((radioId) => {
+			const radioRow = radioRowById[radioId];
+			const kids = childrenByRadio[radioId] || [];
+			if (!radioRow) return;
+
+			if (kids.length) {
+				kids[kids.length - 1].classList.add('cb-wifi-iface-last');
+			}
+
+			const applyState = (collapsed) => {
+				radioRow.classList.toggle('cb-collapsed', collapsed);
+				const btn = radioRow.querySelector('.cb-wifi-toggle');
+				if (btn) btn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+				kids.forEach((k) => {
+					k.style.display = collapsed ? 'none' : '';
+				});
+			};
+
+			const firstTd = radioRow.querySelector(':scope > .td, :scope > td');
+			if (firstTd && !firstTd.querySelector('.cb-wifi-toggle')) {
+				const host = firstTd.querySelector(':scope > div') || firstTd;
+				host.classList.add('cb-wifi-radio-head');
+
+				const toggleBtn = document.createElement('button');
+				toggleBtn.type = 'button';
+				toggleBtn.className = 'cb-wifi-toggle';
+				toggleBtn.setAttribute('aria-label', _('Toggle SSIDs'));
+				toggleBtn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 6l3.5 4 3.5-4"/></svg>';
+
+				toggleBtn.addEventListener('click', (ev) => {
+					ev.preventDefault();
+					ev.stopPropagation();
+					const next = !collapsedMap[radioId];
+					collapsedMap[radioId] = next;
+					saveCollapsed();
+					applyState(next);
+				});
+
+				const countPill = document.createElement('span');
+				countPill.className = 'cb-wifi-count';
+				countPill.textContent = kids.length + ' SSID';
+
+				host.insertBefore(toggleBtn, host.firstChild);
+				host.appendChild(countPill);
+			} else if (firstTd) {
+				const countPill = firstTd.querySelector('.cb-wifi-count');
+				const label = kids.length + ' SSID';
+				if (countPill && countPill.textContent !== label) countPill.textContent = label;
+			}
+
+			applyState(!!collapsedMap[radioId]);
+		});
+	},
+
+	enhanceRowActions() {
+		const isDestructive = (btn) => {
+			const cls = btn.className || '';
+			const txt = (btn.textContent || btn.value || '').trim();
+			return /\b(cbi-button-remove|cbi-button-negative|remove|down)\b/.test(cls) ||
+				/^(Delete|Remove|Stop|Kill|Terminate|Disable)$/i.test(txt);
+		};
+
+		const isDragOrOrder = (btn) => {
+			const cls = btn.className || '';
+			return /\b(drag-handle|cbi-button-up|cbi-button-down)\b/.test(cls);
+		};
+
+		const pickPrimary = (btns) => {
+			// 1. Edit / Configure
+			let p = btns.find((b) => /\bcbi-button-edit\b/.test(b.className) || /^(Edit|Configure)/i.test((b.textContent || '').trim()));
+			if (p) return p;
+			// 2. Add (Wireless radio rows)
+			p = btns.find((b) => /\bcbi-button-add\b/.test(b.className));
+			if (p) return p;
+			// 3. Enabled / Disabled status toggle (System Startup)
+			p = btns.find((b) => /^(Enabled|Disabled)$/i.test((b.textContent || '').trim()));
+			if (p) return p;
+			// 4. Processes (Hang Up / Terminate / Kill): fold all into menu
+			if (btns.every((b) => /^(Hang Up|Terminate|Kill)$/i.test((b.textContent || '').trim())))
+				return null;
+			// 5. Fallback: first non-destructive button
+			return btns.find((b) => !isDestructive(b)) || null;
+		};
+
+		document.querySelectorAll('.td.cbi-section-actions').forEach((cell) => {
+			if (cell.dataset.cbActionsInit === '1')
+				return;
+
+			// Find the inner button container (LuCI wraps buttons in a single <div> or places them directly)
+			const container = (cell.children.length === 1 && cell.firstElementChild.tagName === 'DIV' && !cell.firstElementChild.classList.contains('cbi-dropdown'))
+				? cell.firstElementChild
+				: cell;
+
+			const directBtns = Array.from(container.children).filter((el) =>
+				el.tagName === 'BUTTON' || (el.tagName === 'INPUT' && el.type === 'button')
+			);
+
+			// Only consolidate when 3+ action buttons clutter the row
+			const actionBtns = directBtns.filter((b) => !isDragOrOrder(b));
+			if (actionBtns.length < 3)
+				return;
+
+			cell.dataset.cbActionsInit = '1';
+
+			const primary = pickPrimary(actionBtns);
+			const overflowBtns = actionBtns.filter((b) => b !== primary);
+			if (!overflowBtns.length)
+				return;
+
+			const wrap = document.createElement('div');
+			wrap.className = 'cb-more-wrap';
+
+			const trigger = document.createElement('button');
+			trigger.type = 'button';
+			trigger.className = 'cb-more-btn';
+			trigger.setAttribute('aria-label', _('More actions'));
+			trigger.setAttribute('aria-haspopup', 'true');
+			trigger.setAttribute('aria-expanded', 'false');
+			trigger.innerHTML = '<svg viewBox="0 0 16 16" fill="currentColor"><circle cx="3.2" cy="8" r="1.4"/><circle cx="8" cy="8" r="1.4"/><circle cx="12.8" cy="8" r="1.4"/></svg>';
+
+			const menu = document.createElement('div');
+			menu.className = 'cb-more-menu';
+
+			const safeItems = overflowBtns.filter((b) => !isDestructive(b));
+			const dangerItems = overflowBtns.filter((b) => isDestructive(b));
+
+			const appendItem = (btn, danger) => {
+				btn.classList.add('cb-more-item');
+				if (danger) btn.classList.add('cb-more-item-danger');
+				btn.addEventListener('click', () => {
+					wrap.classList.remove('open');
+					trigger.setAttribute('aria-expanded', 'false');
+				});
+				menu.appendChild(btn);
+			};
+
+			safeItems.forEach((b) => appendItem(b, false));
+			if (safeItems.length && dangerItems.length) {
+				const div = document.createElement('div');
+				div.className = 'cb-more-divider';
+				menu.appendChild(div);
+			}
+			dangerItems.forEach((b) => appendItem(b, true));
+
+			trigger.addEventListener('click', (ev) => {
+				ev.preventDefault();
+				ev.stopPropagation();
+				const wasOpen = wrap.classList.contains('open');
+				document.querySelectorAll('.cb-more-wrap.open').forEach((other) => {
+					other.classList.remove('open');
+					const t = other.querySelector('.cb-more-btn');
+					if (t) t.setAttribute('aria-expanded', 'false');
+				});
+				if (!wasOpen) {
+					wrap.classList.add('open');
+					trigger.setAttribute('aria-expanded', 'true');
+					const rect = trigger.getBoundingClientRect();
+					menu.style.visibility = 'hidden';
+					menu.style.display = 'block';
+					const mh = menu.offsetHeight;
+					const mw = menu.offsetWidth;
+					const spaceBelow = window.innerHeight - rect.bottom - 56;
+					const top = (spaceBelow < mh + 8 && rect.top > mh + 72)
+						? (rect.top - mh - 4)
+						: (rect.bottom + 4);
+					const left = Math.max(8, Math.min(window.innerWidth - mw - 8, rect.right - mw));
+					menu.style.top = top + 'px';
+					menu.style.left = left + 'px';
+					menu.style.visibility = '';
+				}
+			});
+
+			wrap.appendChild(trigger);
+			wrap.appendChild(menu);
+			container.appendChild(wrap);
+		});
+	},
+
+	renderTabMenu(tree, url, level) {
+		const container = document.querySelector('#tabmenu');
+		if (!container)
+			return E([]);
+
+		const ul = E('ul', { 'class': 'tabs' });
+		const children = ui.menu.getChildren(tree);
+		let activeNode = null;
+
+		children.forEach((child) => {
+			const isActive = (L.env.dispatchpath[3 + (level || 0)] == child.name);
+			const activeClass = isActive ? ' active' : '';
+			const className = 'tabmenu-item-%s%s'.format(child.name, activeClass);
+
+			ul.appendChild(E('li', { 'class': className }, [
+				E('a', { 'href': L.url(url, child.name) }, [ _(child.title) ])
+			]));
+
+			if (isActive)
+				activeNode = child;
+		});
+
+		if (ul.children.length == 0)
+			return E([]);
+
+		container.appendChild(ul);
+		container.style.display = '';
+
+		if (activeNode)
+			this.renderTabMenu(activeNode, url + '/' + activeNode.name, (level || 0) + 1);
+
+		return ul;
+	},
+
+	renderMainMenu(tree, url, level) {
+		const ul = level ? E('ul', { 'class': 'dropdown-menu' }) : document.querySelector('#topmenu');
+		if (!ul)
+			return E([]);
+
+		const children = ui.menu.getChildren(tree);
+		if (children.length == 0 || level > 1)
+			return E([]);
+
+		const currentCat = L.env.dispatchpath[1];
+		const currentPage = L.env.dispatchpath[2];
+
+		children.forEach((child) => {
+			const submenu = this.renderMainMenu(child, url + '/' + child.name, (level || 0) + 1);
+			const hasSub = !level && !!submenu.firstElementChild;
+			const isTopActive = !level && (currentCat === child.name);
+			const isSubActive = level === 1 && (currentCat === url.split('/').pop()) && (currentPage === child.name);
+
+			const classes = [];
+			if (hasSub) classes.push('dropdown');
+			if (isTopActive || isSubActive) classes.push('active');
+
+			const linkClass = hasSub ? 'menu' : (isSubActive ? 'is-current' : '');
+			const linkUrl = hasSub ? '#' : L.url(url, child.name);
+
+			const li = E('li', { 'class': classes.join(' ') }, [
+				E('a', {
+					'class': linkClass,
+					'href': linkUrl,
+					'aria-haspopup': hasSub ? 'true' : null,
+					'aria-expanded': hasSub ? 'false' : null
+				}, [ _(child.title) ]),
+				submenu
+			]);
+
+			ul.appendChild(li);
+		});
+
+		ul.style.display = '';
+		return ul;
+	},
+
+	renderModeMenu(tree) {
+		const ul = document.querySelector('#modemenu');
+		const children = ui.menu.getChildren(tree);
+
+		children.forEach((child, index) => {
+			const isActive = L.env.requestpath.length
+				? child.name === L.env.requestpath[0]
+				: index === 0;
+
+			if (ul) {
+				ul.appendChild(E('li', { 'class': isActive ? 'active' : '' }, [
+					E('a', { 'href': L.url(child.name) }, [ _(child.title) ])
+				]));
+			}
+
+			if (isActive)
+				this.renderMainMenu(child, child.name);
+		});
+
+		if (ul && ul.children.length > 1)
+			ul.style.display = '';
+	},
+
+	bindInteractions() {
+		const topmenu = document.querySelector('#topmenu');
+		const toggleBtn = document.querySelector('#cbNavToggle');
+
+		if (toggleBtn && topmenu) {
+			toggleBtn.addEventListener('click', (ev) => {
+				ev.stopPropagation();
+				const open = topmenu.classList.toggle('is-open');
+				toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			});
+		}
+
+		if (topmenu) {
+			topmenu.querySelectorAll('li.dropdown').forEach((li) => {
+				li.addEventListener('mouseenter', () => {
+					topmenu.querySelectorAll('li.dropdown.open').forEach((other) => {
+						if (other !== li) {
+							other.classList.remove('open');
+							const a = other.querySelector(':scope > a.menu');
+							if (a) a.setAttribute('aria-expanded', 'false');
+						}
+					});
+				});
+			});
+
+			topmenu.querySelectorAll('li.dropdown > a.menu').forEach((anchor) => {
+				anchor.addEventListener('click', (ev) => {
+					ev.preventDefault();
+					ev.stopPropagation();
+					const li = anchor.parentNode;
+					const wasOpen = li.classList.contains('open');
+					topmenu.querySelectorAll('li.dropdown.open').forEach((other) => {
+						other.classList.remove('open');
+						const a = other.querySelector(':scope > a.menu');
+						if (a) a.setAttribute('aria-expanded', 'false');
+					});
+					if (!wasOpen) {
+						li.classList.add('open');
+						anchor.setAttribute('aria-expanded', 'true');
+					}
+				});
+			});
+		}
+
+		const closePopovers = () => {
+			document.querySelectorAll('.cb-tip.open').forEach((el) => {
+				el.classList.remove('open');
+				const b = el.querySelector('.cb-tip-btn');
+				if (b) b.setAttribute('aria-expanded', 'false');
+			});
+			document.querySelectorAll('.cb-more-wrap.open').forEach((el) => {
+				el.classList.remove('open');
+				const t = el.querySelector('.cb-more-btn');
+				if (t) t.setAttribute('aria-expanded', 'false');
+			});
+		};
+
+		window.addEventListener('scroll', () => {
+			document.querySelectorAll('.cb-more-wrap.open').forEach((el) => {
+				el.classList.remove('open');
+				const t = el.querySelector('.cb-more-btn');
+				if (t) t.setAttribute('aria-expanded', 'false');
+			});
+		}, { passive: true });
+
+		document.addEventListener('click', (ev) => {
+			if (!ev.target.closest('.cb-tip') && !ev.target.closest('.cb-more-wrap')) {
+				closePopovers();
+			}
+			if (topmenu && !ev.target.closest('#topmenu') && !ev.target.closest('#cbNavToggle')) {
+				topmenu.classList.remove('is-open');
+				if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+				topmenu.querySelectorAll('li.dropdown.open').forEach((el) => {
+					el.classList.remove('open');
+					const a = el.querySelector(':scope > a.menu');
+					if (a) a.setAttribute('aria-expanded', 'false');
+				});
+			}
+		});
+
+		document.addEventListener('keydown', (ev) => {
+			if (ev.key === 'Escape') {
+				closePopovers();
+				if (topmenu) {
+					topmenu.classList.remove('is-open');
+					if (toggleBtn) toggleBtn.setAttribute('aria-expanded', 'false');
+					topmenu.querySelectorAll('li.dropdown.open').forEach((el) => el.classList.remove('open'));
+				}
+			}
+		});
+	}
+});

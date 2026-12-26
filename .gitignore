@@ -1,0 +1,8 @@
+.DS_Store
+*.swp
+*.swo
+*~
+*.tar.gz
+*.ipk
+*.apk
+.env
