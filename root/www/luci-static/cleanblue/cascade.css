@@ -1923,10 +1923,10 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 
 #content_syslog .cb-syslog-toolbar {
 	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
+	flex-wrap: nowrap;
+	align-items: flex-start;
 	justify-content: space-between;
-	gap: 0.45rem 0.75rem;
+	gap: 0.5rem 0.85rem;
 	margin: 0 0 0.65rem !important;
 	padding: 0 !important;
 }
@@ -1935,27 +1935,32 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.4rem 0.75rem;
+	gap: 0.4rem 0.65rem;
 	flex: 1 1 auto;
 	min-width: 0;
 }
 
 #content_syslog .cb-syslog-filter-group {
 	display: inline-flex;
-	flex-wrap: wrap;
+	flex-wrap: nowrap;
 	align-items: center;
-	gap: 0.35rem 0.45rem;
+	gap: 0.3rem;
 	margin: 0 !important;
 	padding: 0 !important;
+}
+
+#content_syslog .cb-syslog-filter-group:not(:first-child) {
+	padding-left: 0.65rem !important;
+	border-left: 1px solid var(--tr-border-light);
 }
 
 #content_syslog .cb-syslog-actions {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.4rem;
-	margin: 0 0 0 auto !important;
+	margin: 0 !important;
 	padding: 0 !important;
-	flex-shrink: 0;
+	flex: 0 0 auto;
 }
 
 #content_syslog .cb-syslog-actions button svg {
@@ -1977,7 +1982,7 @@ body.cb-log-view #content_syslog {
 	align-items: center;
 	min-height: 32px;
 	margin: 0 !important;
-	font-size: 0.82rem;
+	font-size: 0.81rem;
 	font-weight: 500;
 	color: var(--tr-text-primary);
 	line-height: 1;
@@ -1989,19 +1994,49 @@ body.cb-log-view #content_syslog {
 	align-self: center;
 }
 
-#content_syslog select,
-#content_syslog input:not([type="checkbox"]):not([type="button"]) {
+#content_syslog select {
 	width: auto;
-	min-width: 110px;
-	max-width: 165px;
+	min-width: 92px;
+	max-width: 140px;
 	height: 32px;
-	margin: 0 0.25rem 0 0 !important;
+	margin: 0 !important;
+}
+
+#content_syslog input[type="number"] {
+	width: 96px;
+	min-width: 84px;
+	max-width: 108px;
+	height: 32px;
+	margin: 0 !important;
+}
+
+#content_syslog input:not([type="checkbox"]):not([type="button"]):not([type="number"]) {
+	width: 132px;
+	min-width: 100px;
+	max-width: 155px;
+	height: 32px;
+	margin: 0 !important;
+}
+
+#content_syslog #logMaxRows {
+	width: 78px;
+	min-width: 72px;
 }
 
 #content_syslog button,
 #content_syslog .btn,
 #content_syslog .cbi-button {
 	margin: 0 !important;
+}
+
+@media screen and (max-width: 860px) {
+	#content_syslog .cb-syslog-toolbar {
+		flex-wrap: wrap;
+	}
+	#content_syslog .cb-syslog-filter-group:not(:first-child) {
+		padding-left: 0 !important;
+		border-left: 0;
+	}
 }
 
 .cbi-value-description {
