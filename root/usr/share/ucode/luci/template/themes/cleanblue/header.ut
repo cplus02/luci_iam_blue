@@ -16,7 +16,7 @@
 		<title>{{ hostname }}{{ node?.title ? ` - ${striptags(node.title)}` : '' }} - LuCI</title>
 		<meta name="viewport" content="width=device-width, initial-scale=1">
 		<meta name="darkreader-lock">
-		<link rel="stylesheet" href="{{ media }}/cascade.css?v=20261227-31">
+		<link rel="stylesheet" href="{{ media }}/cascade.css?v=20261227-32">
 		<link rel="icon" href="{{ media }}/logo.svg" type="image/svg+xml" sizes="any">
 		{% if (node?.css): %}
 		<link rel="stylesheet" href="{{ resource }}/{{ node.css }}">
@@ -40,11 +40,11 @@
 					</button>
 					<a class="cb-brand-link" href="{{ dispatcher.build_url('admin/status/overview') }}" title="{{ entityencode(hostname, true) }}">
 						<span class="app-product-mark" aria-hidden="true">
-							<svg class="app-product-mark-emblem" viewBox="0 0 24 24" fill="none">
-								<path d="M18.05 8.52 A7.3 7.3 0 1 1 5.95 8.52" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-								<path d="M8.74 9.22 A4.7 4.7 0 0 1 15.26 9.22" stroke="currentColor" stroke-width="1.95" stroke-linecap="round"/>
-								<path d="M7.59 5.81 A8.1 8.1 0 0 1 16.41 5.81" stroke="currentColor" stroke-width="1.95" stroke-linecap="round"/>
-								<circle cx="12" cy="12.6" r="1.55" fill="currentColor"/>
+							<svg class="app-product-mark-emblem" viewBox="-8 -2 97 102" fill="none">
+								<path d="m40.5 50.8a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2m-40.5-33.9 7 6.8a47.5 47.5 0 0 1 67.2 0l7-6.8a57.2 57.2 0 0 0-81.2 0" fill="currentColor"/>
+								<path d="m12.5 29.2 6.8 7a30 30 0 0 1 42.6 0l6.8-7a39.7 39.7 0 0 0-56.3 0" fill="currentColor"/>
+								<path d="m24.8 41.6 6.8 6.9a12.6 12.6 0 0 1 18 0l6.8-6.9a22.3 22.3 0 0 0-31.6 0" fill="currentColor"/>
+								<path d="m64.9 39.7a30.2 30.2 0 1 1-48.7 0l-6.9-7a39.9 39.9 0 1 0 62.5 0z" fill="currentColor" fill-opacity="0.88"/>
 							</svg>
 						</span>
 						<span class="cb-brand-copy">

@@ -13,10 +13,10 @@
   <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#bg)"/>
   <rect x="1" y="1" width="46" height="46" rx="13" fill="url(#glow)"/>
   <rect x="5" y="5" width="38" height="38" rx="9" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="1.2"/>
-  <g transform="translate(10, 10) scale(1.1667)" fill="none">
-    <path d="M18.05 8.52 A7.3 7.3 0 1 1 5.95 8.52" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round"/>
-    <path d="M8.74 9.22 A4.7 4.7 0 0 1 15.26 9.22" stroke="#ffffff" stroke-width="1.95" stroke-linecap="round"/>
-    <path d="M7.59 5.81 A8.1 8.1 0 0 1 16.41 5.81" stroke="#ffffff" stroke-width="1.95" stroke-linecap="round"/>
-    <circle cx="12" cy="12.6" r="1.55" fill="#ffffff"/>
+  <g transform="translate(11.6, 9.2) scale(0.305)">
+    <path d="m40.5 50.8a6.6 6.6 0 1 0 0 13.2 6.6 6.6 0 0 0 0-13.2m-40.5-33.9 7 6.8a47.5 47.5 0 0 1 67.2 0l7-6.8a57.2 57.2 0 0 0-81.2 0" fill="#ffffff"/>
+    <path d="m12.5 29.2 6.8 7a30 30 0 0 1 42.6 0l6.8-7a39.7 39.7 0 0 0-56.3 0" fill="#ffffff"/>
+    <path d="m24.8 41.6 6.8 6.9a12.6 12.6 0 0 1 18 0l6.8-6.9a22.3 22.3 0 0 0-31.6 0" fill="#ffffff"/>
+    <path d="m64.9 39.7a30.2 30.2 0 1 1-48.7 0l-6.9-7a39.9 39.9 0 1 0 62.5 0z" fill="#ffffff" fill-opacity="0.88"/>
   </g>
 </svg>
