@@ -3164,17 +3164,24 @@ body.blank-page {
 	padding: 1.85rem 1.5rem;
 }
 
+.cb-login-header > * {
+	position: relative;
+	z-index: 1;
+}
+
 .cb-login-header::after {
 	content: "OpenWRT";
 	position: absolute;
-	right: 0.75rem;
-	bottom: -0.45rem;
+	left: 50%;
+	bottom: -1.75rem;
+	transform: translateX(-50%);
 	font-family: var(--font-mono);
-	font-size: 3rem;
+	font-size: 6.8rem;
 	font-weight: 800;
-	letter-spacing: -0.04em;
-	line-height: 1;
-	color: rgba(255, 255, 255, 0.1);
+	letter-spacing: -0.05em;
+	line-height: 0.9;
+	white-space: nowrap;
+	color: rgba(255, 255, 255, 0.11);
 	pointer-events: none;
 	user-select: none;
 }
