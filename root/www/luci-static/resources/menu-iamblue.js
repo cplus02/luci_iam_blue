@@ -52,7 +52,7 @@ return baseclass.extend({
 			this.enhanceWirelessTree();
 			this.enhanceInterfaces();
 			this.enhanceRowActions();
-			this.enhanceRuleDragHandles();
+			this.enhanceDragHandles();
 			this.padTableHeaders();
 			this.enhanceSyslog();
 			const view = document.querySelector('#view');
@@ -580,11 +580,9 @@ return baseclass.extend({
 		});
 	},
 
-	enhanceRuleDragHandles() {
-		if (document.body.getAttribute('data-page') !== 'admin-network-firewall-rules')
-			return;
-
-		document.querySelectorAll('#view tr.cbi-section-table-row').forEach((row) => {
+	enhanceDragHandles() {
+		// All sortable GridSections site-wide: move the drag handle to the row front.
+		document.querySelectorAll('#view .cbi-section-table-row').forEach((row) => {
 			if (row.dataset.cbDragInit === '1')
 				return;
 
