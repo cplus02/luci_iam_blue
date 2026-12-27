@@ -2,6 +2,32 @@
 'require baseclass';
 'require ui';
 
+// Reset every inline style the row overflow menu sets, so that visibility is
+// decided purely by the .open class (menu-iamblue.css: .cb-more-menu is
+// display:none and .cb-more-wrap.open > .cb-more-menu is display:block).
+// Leaving an inline display:block behind keeps the menu on screen forever.
+function cbResetMoreMenu(wrap) {
+	if (!wrap)
+		return;
+	wrap.classList.remove('open');
+	const trigger = wrap.querySelector('.cb-more-btn');
+	if (trigger)
+		trigger.setAttribute('aria-expanded', 'false');
+	const menu = wrap.querySelector('.cb-more-menu');
+	if (menu) {
+		menu.style.display = '';
+		menu.style.visibility = '';
+		menu.style.top = '';
+		menu.style.left = '';
+	}
+}
+
+// Close every row overflow menu, including one whose class or inline styles
+// were left in a stale state by an older render.
+function cbCloseMoreMenus(root) {
+	(root || document).querySelectorAll('.cb-more-wrap').forEach(cbResetMoreMenu);
+}
+
 return baseclass.extend({
 	__init__() {
 		ui.menu.load().then((tree) => {
@@ -533,8 +559,7 @@ return baseclass.extend({
 				btn.classList.add('cb-more-item');
 				if (danger) btn.classList.add('cb-more-item-danger');
 				btn.addEventListener('click', () => {
-					wrap.classList.remove('open');
-					trigger.setAttribute('aria-expanded', 'false');
+					cbResetMoreMenu(wrap);
 				});
 				menu.appendChild(btn);
 			};
@@ -551,15 +576,13 @@ return baseclass.extend({
 				ev.preventDefault();
 				ev.stopPropagation();
 				const wasOpen = wrap.classList.contains('open');
-				document.querySelectorAll('.cb-more-wrap.open').forEach((other) => {
-					other.classList.remove('open');
-					const t = other.querySelector('.cb-more-btn');
-					if (t) t.setAttribute('aria-expanded', 'false');
-				});
+				cbCloseMoreMenus();
 				if (!wasOpen) {
 					wrap.classList.add('open');
 					trigger.setAttribute('aria-expanded', 'true');
 					const rect = trigger.getBoundingClientRect();
+					// Measure while the popover is laid out, then hand the
+					// actual visibility back to the .open class.
 					menu.style.visibility = 'hidden';
 					menu.style.display = 'block';
 					const mh = menu.offsetHeight;
@@ -571,6 +594,7 @@ return baseclass.extend({
 					const left = Math.max(8, Math.min(window.innerWidth - mw - 8, rect.right - mw));
 					menu.style.top = top + 'px';
 					menu.style.left = left + 'px';
+					menu.style.display = '';
 					menu.style.visibility = '';
 				}
 			});
@@ -1008,19 +1032,11 @@ return baseclass.extend({
 				const b = el.querySelector('.cb-tip-btn');
 				if (b) b.setAttribute('aria-expanded', 'false');
 			});
-			document.querySelectorAll('.cb-more-wrap.open').forEach((el) => {
-				el.classList.remove('open');
-				const t = el.querySelector('.cb-more-btn');
-				if (t) t.setAttribute('aria-expanded', 'false');
-			});
+			cbCloseMoreMenus();
 		};
 
 		window.addEventListener('scroll', () => {
-			document.querySelectorAll('.cb-more-wrap.open').forEach((el) => {
-				el.classList.remove('open');
-				const t = el.querySelector('.cb-more-btn');
-				if (t) t.setAttribute('aria-expanded', 'false');
-			});
+			cbCloseMoreMenus();
 		}, { passive: true });
 
 		document.addEventListener('click', (ev) => {
