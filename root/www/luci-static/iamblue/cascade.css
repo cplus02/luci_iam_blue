@@ -3851,3 +3851,11 @@ footer ul.breadcrumb li:not(:last-child)::after {
 		font-size: 0.7rem;
 	}
 }
+
+/* Firewall rules: plain grip handle at row front + badge spacing (2026-12-27) */
+.cbi-button.drag-handle{background:none;border:0;box-shadow:none;color:var(--tr-text-muted);cursor:grab !important;padding:.3rem .5rem;font-size:1rem}
+.cbi-button.drag-handle:hover{background:none;border:0;box-shadow:none;color:var(--tr-text-primary)}
+[data-page="admin-network-firewall-rules"] .cbi-section-table .td{line-height:1.55}
+[data-page="admin-network-firewall-rules"] .cbi-section-table .zonebadge{margin:.15em .35em}
+.nft-table .nft-rules .ifacebadge{margin:.3em .4em}
+.nft-table .nft-rules.cbi-section-table tr>td{padding:.55em .8em}

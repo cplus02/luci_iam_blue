@@ -52,6 +52,7 @@ return baseclass.extend({
 			this.enhanceWirelessTree();
 			this.enhanceInterfaces();
 			this.enhanceRowActions();
+			this.enhanceRuleDragHandles();
 			this.padTableHeaders();
 			this.enhanceSyslog();
 			const view = document.querySelector('#view');
@@ -576,6 +577,33 @@ return baseclass.extend({
 			wrap.appendChild(trigger);
 			wrap.appendChild(menu);
 			container.appendChild(wrap);
+		});
+	},
+
+	enhanceRuleDragHandles() {
+		if (document.body.getAttribute('data-page') !== 'admin-network-firewall-rules')
+			return;
+
+		document.querySelectorAll('#view tr.cbi-section-table-row').forEach((row) => {
+			if (row.dataset.cbDragInit === '1')
+				return;
+
+			try {
+				const handle = row.querySelector('.drag-handle');
+
+				if (!handle)
+					return;
+
+				const firstCell = row.querySelector(':scope > .td');
+
+				if (!firstCell)
+					return;
+
+				row.dataset.cbDragInit = '1';
+				firstCell.insertBefore(handle, firstCell.firstChild);
+			} catch (e) {
+				/* Headless enhancement only: never break the native form. */
+			}
 		});
 	},
 
