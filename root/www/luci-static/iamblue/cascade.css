@@ -1440,6 +1440,7 @@ textarea[disabled],
 }
 
 .table .th,
+.table th,
 .tr.table-titles .th,
 .tr.cbi-section-table-titles .th {
 	background: var(--tr-bg-light);
@@ -1494,6 +1495,137 @@ body[data-page="admin-status-overview"] .table .td[width="33%"] {
 	color: var(--tr-text-secondary);
 	font-weight: 600;
 	border-right: 1px solid var(--tr-border-light);
+}
+
+/* Stable table geometry (sitewide audit 2026-12-27): headers never wrap
+ * (see .th rule above). Data/display tables whose rows are changed by
+ * polling or filtering get scoped table-layout: fixed on desktop, so
+ * hiding/replacing rows can never resize columns. Form/GridSection
+ * tables keep auto layout (inputs need content-based sizing). */
+#packages {
+	table-layout: fixed;
+}
+
+#packages th:nth-child(1) { width: 21%; }
+#packages th:nth-child(2) { width: 15%; }
+#packages th:nth-child(3) { width: 10%; }
+#packages th:nth-child(4) { width: 43%; }
+#packages th:nth-child(5) { width: 11%; }
+
+@media screen and (min-width: 1024px) {
+	/* Status > Processes: PID / Owner / Command (flex) / CPU / Memory / Actions */
+	body[data-page="admin-status-processes"] #view .table {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-status-processes"] #view .table .th:nth-child(1) { width: 68px; }
+	body[data-page="admin-status-processes"] #view .table .th:nth-child(2) { width: 100px; }
+	body[data-page="admin-status-processes"] #view .table .th:nth-child(4) { width: 108px; }
+	body[data-page="admin-status-processes"] #view .table .th:nth-child(5) { width: 118px; }
+	body[data-page="admin-status-processes"] #view .table .th:nth-child(6) { width: 158px; }
+
+	/* Status > Realtime > Connections */
+	#connections {
+		table-layout: fixed;
+	}
+
+	#connections th:nth-child(1) { width: 18%; }
+	#connections th:nth-child(2) { width: 10%; }
+	#connections th:nth-child(3) { width: 27%; }
+	#connections th:nth-child(4) { width: 27%; }
+	#connections th:nth-child(5) { width: 18%; }
+
+	/* Status > Routing: ARP (3 cols) / Routes (7 cols) / Rules (2 cols), v4+v6 */
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(3):last-child) {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(3):last-child) .th:nth-child(1) { width: 34%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(3):last-child) .th:nth-child(2) { width: 38%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(3):last-child) .th:nth-child(3) { width: 28%; }
+
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(1) { width: 13%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(2) { width: 21%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(3) { width: 17%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(4) { width: 17%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(5) { width: 8%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(6) { width: 10%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(7):last-child) .th:nth-child(7) { width: 14%; }
+
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(2):last-child) {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(2):last-child) .th:nth-child(1) { width: 16%; }
+	body[data-page="admin-status-routes"] #view .table:has(> .tr.table-titles > :nth-child(2):last-child) .th:nth-child(2) { width: 84%; }
+
+	/* Status > Channel Analysis scan results (2.4G + 5G) */
+	body[data-page="admin-status-channel_analysis"] #view .table {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-status-channel_analysis"] #view .table .th:nth-child(1) { width: 13%; }
+	body[data-page="admin-status-channel_analysis"] #view .table .th:nth-child(2) { width: 23%; }
+	body[data-page="admin-status-channel_analysis"] #view .table .th:nth-child(3) { width: 10%; }
+	body[data-page="admin-status-channel_analysis"] #view .table .th:nth-child(4) { width: 12%; }
+	body[data-page="admin-status-channel_analysis"] #view .table .th:nth-child(5) { width: 13%; }
+	body[data-page="admin-status-channel_analysis"] #view .table .th:nth-child(6) { width: 29%; }
+
+	/* DHCP lease tables: Network > DHCP and DNS, plus Status Overview widgets */
+	#lease_status_table, #lease6_status_table, #status_leases, #status_leases6 {
+		table-layout: fixed;
+	}
+
+	#lease_status_table th:nth-child(1) { width: 22%; }
+	#lease_status_table th:nth-child(2) { width: 18%; }
+	#lease_status_table th:nth-child(3) { width: 20%; }
+	#lease_status_table th:nth-child(4) { width: 12%; }
+	#lease_status_table th:nth-child(5) { width: 10%; }
+	#lease_status_table th:nth-child(6) { width: 18%; }
+
+	#lease6_status_table th:nth-child(1) { width: 13%; }
+	#lease6_status_table th:nth-child(2) { width: 19%; }
+	#lease6_status_table th:nth-child(3) { width: 27%; }
+	#lease6_status_table th:nth-child(4) { width: 12%; }
+	#lease6_status_table th:nth-child(5) { width: 10%; }
+	#lease6_status_table th:nth-child(6) { width: 19%; }
+
+	#status_leases th:nth-child(1) { width: 20%; }
+	#status_leases th:nth-child(2) { width: 16%; }
+	#status_leases th:nth-child(3) { width: 18%; }
+	#status_leases th:nth-child(4) { width: 11%; }
+	#status_leases th:nth-child(5) { width: 9%; }
+	#status_leases th:nth-child(6) { width: 14%; }
+	#status_leases th:nth-child(7) { width: 12%; }
+
+	#status_leases6 th:nth-child(1) { width: 12%; }
+	#status_leases6 th:nth-child(2) { width: 18%; }
+	#status_leases6 th:nth-child(3) { width: 25%; }
+	#status_leases6 th:nth-child(4) { width: 11%; }
+	#status_leases6 th:nth-child(5) { width: 9%; }
+	#status_leases6 th:nth-child(6) { width: 14%; }
+	#status_leases6 th:nth-child(7) { width: 11%; }
+
+	/* System > Startup */
+	body[data-page="admin-system-startup"] #view .table {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-system-startup"] #view .table th:nth-child(1) { width: 16%; }
+	body[data-page="admin-system-startup"] #view .table th:nth-child(2) { width: 64%; }
+	body[data-page="admin-system-startup"] #view .table th:nth-child(3) { width: 20%; }
+
+	/* Status > nftables chain tables (match / action) */
+	body[data-page="admin-status-nftables"] #view .table {
+		table-layout: fixed;
+	}
+
+	body[data-page="admin-status-nftables"] #view .table .th:nth-child(1) { width: 52%; }
+	body[data-page="admin-status-nftables"] #view .table .th:nth-child(2) { width: 48%; }
 }
 
 .tr.placeholder {
@@ -2063,6 +2195,38 @@ th[data-sort-direction="desc"]::after { content: "\a0\25bc"; color: var(--color-
 	width: 11px;
 	height: 11px;
 	flex-shrink: 0;
+}
+
+/* Status > Processes — client-side search bar (menu-iamblue.js) */
+.cb-proc-search {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.4rem 0.65rem;
+	margin: 0 0 0.85rem;
+}
+
+.cb-proc-search .cb-proc-search-input {
+	flex: 1 1 220px;
+	width: auto;
+	max-width: 360px;
+}
+
+.cb-proc-search-input::-webkit-search-cancel-button {
+	display: none;
+}
+
+.cb-proc-search-count {
+	color: var(--tr-text-secondary);
+	font-family: var(--font-mono);
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.cb-proc-search-clear {
+	flex: 0 0 auto;
+	min-width: 32px;
+	line-height: 1;
 }
 
 body.cb-log-view #maincontent {

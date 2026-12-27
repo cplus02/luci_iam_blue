@@ -39,7 +39,7 @@ luci_iam_blue/
         │   ├── logo.svg                      # Brand emblem & favicon
         │   └── icons/*.svg                   # 28 offline Font Awesome 6 Free Solid SVGs
         └── resources/
-            ├── menu-iamblue.js             # Nav, sticky page header, ? tips, Wireless tree, ⋯ menus
+            ├── menu-iamblue.js             # Nav, sticky page header, ? tips, Wireless tree, ⋯ menus, Processes search
             └── view/status/include/
                 ├── 05_iamblue_overview.js  # Hero banner + equal 5-col live metric strip
                 └── 15_iamblue_hardware.js  # Conditional HW offload / thermal / PWM fan card
@@ -92,6 +92,7 @@ Do **not** introduce green or cyan action buttons. Every `.btn` / `.cbi-button` 
 - **Form vertical alignment**: `.cbi-value-title`, checkboxes, radios, text inputs, selects, `.cbi-dropdown`, and `.control-group` share a `32px` control centerline.
 - **Keep controls side-by-side**: `.control-group` uses `flex-wrap: nowrap` so password reveal buttons (`*`) and Software filter/download actions stay on one row.
 - **No unnecessary wrapping**: Keep single data units (MAC, IP, signal dBm, each RX/TX rate line, lease countdown) on unbroken lines with `white-space: nowrap` and `tabular-nums`.
+- **Stable table geometry**: Table headers never wrap (`.table .th` / `.table th` are `nowrap` sitewide). Data/display tables whose rows change via polling or filtering (Processes, Connections `#connections`, Routing by column-count, Channel Analysis, DHCP leases `#lease_status_table`/`#lease6_status_table`/`#status_leases`/`#status_leases6`, Software `#packages`, Startup, nftables chains) use scoped `table-layout: fixed` at `min-width: 1024px` (Associated Stations precedent; `#packages` is `%`-based and applies at all widths) so hiding/replacing rows cannot resize columns. Form/GridSection tables (firewall, DHCP/DNS subsections, static routes, LEDs, interface devices) keep `auto` layout — inputs need content-based sizing — and rely on the nowrap header rule only.
 - **Action consolidation**: `enhanceRowActions()` in `menu-iamblue.js` automatically keeps 1 primary action visible and folds the rest into a `⋯` dropdown whenever a `.td.cbi-section-actions` cell has `>= 3` non-drag action buttons. Destructive items are separated below a divider.
 
 ---

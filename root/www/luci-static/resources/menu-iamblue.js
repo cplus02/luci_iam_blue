@@ -54,6 +54,7 @@ return baseclass.extend({
 			this.enhanceRowActions();
 			this.enhanceDragHandles();
 			this.padTableHeaders();
+			this.enhanceProcessesSearch();
 			this.enhanceSyslog();
 			const view = document.querySelector('#view');
 			if (!view) return;
@@ -641,6 +642,130 @@ return baseclass.extend({
 				}
 			}
 		});
+	},
+
+	enhanceProcessesSearch() {
+		const page = document.body.getAttribute('data-page') || '';
+
+		if (page && page !== 'admin-status-processes')
+			return;
+
+		const table = this.findProcessesTable();
+
+		if (!table || !table.parentNode)
+			return;
+
+		let bar = document.querySelector('#view .cb-proc-search');
+
+		if (!bar) {
+			bar = document.createElement('div');
+			bar.className = 'cb-proc-search';
+
+			const input = document.createElement('input');
+			input.type = 'search';
+			input.className = 'cb-proc-search-input';
+			input.placeholder = _('Search');
+			input.setAttribute('aria-label', _('Search'));
+			input.value = this._cbProcQuery || '';
+			input.addEventListener('input', () => {
+				this._cbProcQuery = input.value;
+				this.applyProcessesFilter();
+			});
+			input.addEventListener('keydown', (ev) => {
+				if (ev.key === 'Escape' && input.value) {
+					input.value = '';
+					this._cbProcQuery = '';
+					this.applyProcessesFilter();
+				}
+			});
+
+			const clearBtn = document.createElement('button');
+			clearBtn.type = 'button';
+			clearBtn.className = 'cbi-button cb-proc-search-clear';
+			clearBtn.textContent = '\u00d7';
+			clearBtn.title = _('Clear');
+			clearBtn.setAttribute('aria-label', _('Clear'));
+			clearBtn.addEventListener('click', () => {
+				input.value = '';
+				this._cbProcQuery = '';
+				this.applyProcessesFilter();
+				input.focus();
+			});
+
+			const count = document.createElement('span');
+			count.className = 'cb-proc-search-count';
+
+			bar.appendChild(input);
+			bar.appendChild(clearBtn);
+			bar.appendChild(count);
+			table.parentNode.insertBefore(bar, table);
+		}
+
+		this.applyProcessesFilter();
+	},
+
+	findProcessesTable() {
+		const tables = document.querySelectorAll('#view .table');
+
+		for (const table of tables) {
+			const head = table.querySelector(':scope > .tr.table-titles, :scope > .tr.cbi-section-table-titles, :scope > thead > .tr');
+
+			if (head && (head.textContent || '').trim().startsWith('PID'))
+				return table;
+		}
+
+		return null;
+	},
+
+	applyProcessesFilter() {
+		const table = this.findProcessesTable();
+
+		if (!table)
+			return;
+
+		let rows = Array.from(table.querySelectorAll(':scope > .tr.cbi-section-table-row'));
+
+		if (!rows.length)
+			rows = Array.from(table.querySelectorAll('.tr')).filter((r) => !r.classList.contains('table-titles') && !r.classList.contains('cbi-section-table-titles'));
+
+		const tokens = (this._cbProcQuery || '').toLowerCase().split(/\s+/).filter(Boolean);
+		let visible = 0;
+
+		rows.forEach((row) => {
+			const haystack = Array.from(row.children)
+				.filter((cell) => !cell.classList.contains('cbi-section-actions'))
+				.map((cell) => cell.textContent || '')
+				.join(' ')
+				.toLowerCase();
+			const match = tokens.every((t) => haystack.includes(t));
+
+			if (match)
+				visible++;
+
+			const disp = match ? '' : 'none';
+
+			if (row.style.display !== disp)
+				row.style.display = disp;
+		});
+
+		const bar = document.querySelector('#view .cb-proc-search');
+
+		if (!bar)
+			return;
+
+		const count = bar.querySelector('.cb-proc-search-count');
+
+		if (count) {
+			const text = visible + ' / ' + rows.length;
+
+			if (count.textContent !== text)
+				count.textContent = text;
+		}
+
+		const clearBtn = bar.querySelector('.cb-proc-search-clear');
+
+		if (clearBtn)
+			clearBtn.style.display = tokens.length ? '' : 'none';
 	},
 
 	enhanceSyslog() {
