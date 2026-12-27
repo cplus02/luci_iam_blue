@@ -3859,3 +3859,4 @@ footer ul.breadcrumb li:not(:last-child)::after {
 [data-page="admin-network-firewall-rules"] .cbi-section-table .zonebadge{margin:.15em .35em}
 .nft-table .nft-rules .ifacebadge{margin:.3em .4em}
 .nft-table .nft-rules.cbi-section-table tr>td{padding:.55em .8em}
+.fw-drag-cell{text-align:center;vertical-align:middle}

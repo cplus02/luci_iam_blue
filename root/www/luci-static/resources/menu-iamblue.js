@@ -598,7 +598,26 @@ return baseclass.extend({
 					return;
 
 				row.dataset.cbDragInit = '1';
-				firstCell.insertBefore(handle, firstCell.firstChild);
+
+				const cell = document.createElement(firstCell.tagName);
+				cell.className = 'td fw-drag-cell';
+				cell.appendChild(handle);
+				row.insertBefore(cell, firstCell);
+
+				const table = row.closest('table') || row.closest('.table');
+
+				if (table && table.dataset.cbDragHeadInit !== '1') {
+					const titles = table.querySelector(':scope > .tr.table-titles, :scope > tbody > .tr.table-titles, :scope > .tr.cbi-section-table-titles, :scope > tbody > .tr.cbi-section-table-titles');
+
+					if (titles && titles.firstElementChild) {
+						const headCell = document.createElement(titles.firstElementChild.tagName);
+						headCell.className = titles.firstElementChild.className;
+						headCell.textContent = _('Move');
+						const ref = titles.firstElementChild;
+						table.dataset.cbDragHeadInit = '1';
+						titles.insertBefore(headCell, ref);
+					}
+				}
 			} catch (e) {
 				/* Headless enhancement only: never break the native form. */
 			}
